@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Bold Protective Shield -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M54,23L29,33.5V52.5C29,69.2 39.7,84.4 54,89C68.3,84.4 79,69.2 79,52.5V33.5L54,23Z" />
+    <!-- Inner Shield Cutout -->
+    <path
+        android:fillColor="#0B4756"
+        android:pathData="M54,29.5L35.5,37.3V52.3C35.5,65.5 43.4,77.6 54,81.6C64.6,77.6 72.5,65.5 72.5,52.3V37.3L54,29.5Z" />
+    <!-- Inbox / Message Tray Inside Shield -->
+    <path
+        android:fillColor="#5CD4EC"
+        android:pathData="M42,45C40.3,45 39,46.3 39,48V62C39,63.7 40.3,65 42,65H66C67.7,65 69,63.7 69,62V48C69,46.3 67.7,45 66,45H42ZM42,48H66V50.2L54,57.4L42,50.2V48ZM42,53.5L52.6,59.9C53.5,60.4 54.5,60.4 55.4,59.9L66,53.5V62H42V53.5Z" />
+</vector>

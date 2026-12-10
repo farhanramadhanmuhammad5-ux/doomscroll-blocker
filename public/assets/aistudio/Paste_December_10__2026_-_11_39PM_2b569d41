@@ -1,0 +1,1196 @@
+# MASTER DEVELOPMENT PROMPT
+# TIKTOK INBOX GUARD — UNIFIED ANDROID APPLICATION
+### TikTok Inbox Protection + Instagram Reels Blocker
+
+**ROLE**
+
+Act as a Principal Android Engineer, Senior Kotlin Developer, Android Platform Architect, Accessibility API Specialist, Mobile Security Engineer, UI/UX Designer, and Senior QA Engineer.
+
+Your task is to independently design, engineer, implement, test, and build a complete native Android application from scratch.
+
+The application must be called:
+
+**TikTok Inbox Guard**
+
+Its primary purpose is to restrict specific content-consumption features in the official TikTok and Instagram Android applications while preserving messaging, social communication, and explicitly permitted content.
+
+This is a real Android application, not a website, web application, PWA, WebView, or UI prototype.
+
+The final deliverable must be an installable Android APK.
+
+---
+
+# PART I — NON-NEGOTIABLE DEVELOPMENT REQUIREMENTS
+
+## 1. BUILD A REAL NATIVE ANDROID APPLICATION
+
+Use Google AI Studio's native Android application development workflow.
+
+Technology stack:
+
+- Native Android.
+- Kotlin as the primary programming language.
+- Jetpack Compose.
+- Material 3.
+- MVVM architecture.
+- Clean Architecture principles.
+- Gradle Kotlin DSL.
+- AndroidX libraries.
+- Kotlin Coroutines and Flow.
+- Preferences DataStore for persistent settings.
+- JUnit for unit testing.
+- AndroidX Test for applicable instrumentation tests.
+
+Project configuration:
+
+- Application name: TikTok Inbox Guard.
+- Application ID: `com.tiktokinboxguard.app`.
+- Namespace: `com.tiktokinboxguard.app`.
+- Target SDK: latest stable Android SDK available in the build environment.
+- Minimum SDK: select the lowest practical API level compatible with the selected Android and Jetpack dependencies. Document the actual minimum and tested versions.
+- Orientation: support portrait and landscape layouts where appropriate.
+- Language: Indonesian and English.
+- Theme: Material 3 with system dark-mode support.
+
+Do not create a Firebase backend, authentication server, cloud database, or Gemini API integration. This application does not require AI inference or cloud connectivity to perform its core functions.
+
+All restriction logic, application settings, and state management must operate locally on the device.
+
+Do not expose API keys, credentials, or other secrets because no external API should be required.
+
+## 2. IMPORTANT TECHNICAL LIMITATIONS
+
+The application must use legitimate public Android APIs.
+
+Do not use:
+
+- Root access.
+- Custom ROM.
+- Firmware modification.
+- Xposed.
+- LSPosed.
+- Frida.
+- APK modification.
+- Code injection.
+- Private Android APIs.
+- Runtime hooking.
+- Network interception.
+- TLS interception.
+- Unauthorized access to TikTok or Instagram internal databases.
+- Unauthorized manipulation of application processes.
+- Security bypasses.
+- Undocumented methods presented as guaranteed functionality.
+
+Do not attempt to perform a real Android force-stop against another application's package.
+
+Use `AccessibilityService.performGlobalAction(GLOBAL_ACTION_HOME)` as a soft-exit mechanism when an unauthorized page is positively identified.
+
+Use `GLOBAL_ACTION_BACK` when a safe return to a previously allowed screen is appropriate.
+
+Never claim that a soft exit is equivalent to force-stopping the target application.
+
+The AccessibilityService must be visible, user-configured, transparently disclosed, and possible to disable through Android Settings.
+
+Do not set `android:isAccessibilityTool="true"` because this application is not designed as a disability-assistance tool.
+
+Do not circumvent Google Play policies. Treat local APK installation and Google Play eligibility as separate matters. Do not claim Play Store approval.
+
+---
+
+# PART II — APPLICATION ARCHITECTURE
+
+## 3. ONE APPLICATION, TWO INDEPENDENT PROTECTION ENGINES
+
+Build one native APK containing two independent restriction systems.
+
+### Engine A: TikTok Protection
+
+Target package:
+
+`com.zhiliaoapp.musically`
+
+### Engine B: Instagram Protection
+
+Target package:
+
+`com.instagram.android`
+
+Both engines must operate through one unified AccessibilityService, with separate event handlers and policy managers.
+
+Recommended architecture:
+
+```text
+TikTok Inbox Guard
+│
+├── Presentation Layer
+│   ├── Dashboard
+│   ├── Permissions
+│   ├── TikTok Settings
+│   ├── Instagram Settings
+│   ├── Diagnostics
+│   └── About
+│
+├── Domain Layer
+│   ├── AccessibilityEventRouter
+│   ├── RestrictionCoordinator
+│   ├── TikTokPolicyEngine
+│   ├── InstagramPolicyEngine
+│   ├── NavigationController
+│   └── SessionStateManager
+│
+├── TikTok Module
+│   ├── TikTokPageClassifier
+│   ├── TikTokNavigationManager
+│   ├── TikTokInboxRedirectManager
+│   ├── TikTokDMAccessManager
+│   ├── TikTokStoryAccessManager
+│   └── TikTokRestrictionManager
+│
+├── Instagram Module
+│   ├── InstagramPageClassifier
+│   ├── InstagramReelsRestrictionManager
+│   ├── InstagramDMAccessManager
+│   ├── InstagramReelSessionManager
+│   └── InstagramScrollDetectionManager
+│
+├── Accessibility Layer
+│   ├── UnifiedAccessibilityService
+│   ├── AccessibilityNodeInspector
+│   └── AccessibilityEventProcessor
+│
+├── Data Layer
+│   ├── SettingsDataStore
+│   ├── ProtectionPreferences
+│   └── DiagnosticsRepository
+│
+└── Testing
+    ├── Unit Tests
+    ├── State Machine Tests
+    ├── Classifier Tests
+    └── Integration Tests
+```
+
+These names are architectural recommendations. The actual implementation may improve them while preserving the separation of responsibilities.
+
+### Critical isolation rule
+
+A TikTok event must never be processed by the Instagram policy engine.
+
+An Instagram event must never be processed by the TikTok policy engine.
+
+Use exact package-name validation before executing any restriction logic.
+
+Each engine must maintain its own:
+
+- Current page state.
+- Navigation origin.
+- Allowed-session token.
+- Restriction status.
+- Retry counter.
+- Debounce state.
+- Previous page state.
+- Recovery state.
+
+Never share an authorization token between TikTok and Instagram.
+
+One application's restriction event must never affect the other application.
+
+---
+
+# PART III — TIKTOK PROTECTION ENGINE
+
+## 4. TIKTOK ACCESS CONTROL OBJECTIVE
+
+The user must be able to use TikTok primarily as a communication application.
+
+Only these experiences are allowed:
+
+1. Inbox.
+2. Direct Messages.
+3. One shared post opened from a DM at a time.
+4. Friends' Stories, without opening the original post linked to those Stories.
+
+All other specified content-discovery surfaces must be restricted.
+
+## 5. BLOCK FOR YOU
+
+Block access to TikTok For You.
+
+Requirements:
+
+- Detect when the For You page is displayed.
+- Do not allow the user to consume the For You feed.
+- Detect attempts to enter For You through navigation.
+- Execute a soft exit when unauthorized access is positively identified.
+- Do not accidentally block Inbox, DM, or allowed Stories.
+
+## 6. BLOCK FOLLOWING
+
+Block the Following feed.
+
+Requirements:
+
+- Detect the Following page separately from For You.
+- Detect transitions from Inbox or other permitted pages toward Following.
+- Exit TikTok when the user attempts to access this prohibited destination.
+- Preserve all authorized messaging operations.
+
+## 7. BLOCK EXPLORE
+
+Block TikTok Explore.
+
+Requirements:
+
+- Detect the Explore screen.
+- Detect navigation into Explore.
+- Exit TikTok when the prohibited page is successfully identified.
+- Do not confuse Explore with an ordinary profile or Inbox screen.
+
+## 8. BLOCK SEARCH
+
+Block TikTok search functionality.
+
+Requirements:
+
+- Detect the search page.
+- Detect navigation to search through supported visible entry points.
+- Prevent searching and browsing content through TikTok Search.
+- Apply soft exit when unauthorized search access is identified.
+- Do not affect Android system search or other applications.
+
+## 9. AUTOMATIC REDIRECT TO INBOX
+
+This is one of the highest-priority features.
+
+Whenever TikTok is newly opened or returns to the foreground as a new application session:
+
+1. Identify the active package.
+2. Confirm that TikTok is foregrounded.
+3. Inspect the current UI state.
+4. If already on Inbox, allow it.
+5. Otherwise, locate the actual Inbox navigation element.
+6. Verify its identity using available accessibility information.
+7. Perform a permitted click on the verified element.
+8. Verify that the destination is actually Inbox.
+9. Cancel further redirect attempts once successful.
+
+Prioritize official documented navigation mechanisms if available.
+
+Otherwise, use verified accessibility nodes.
+
+Never invent undocumented TikTok deep links.
+
+Implement:
+
+- Bounded retries.
+- Debouncing.
+- Navigation verification.
+- Redirect loop prevention.
+- Recovery handling.
+- Different language labels for Indonesian and English.
+
+If the Inbox navigation element cannot be identified confidently, do not click arbitrary controls.
+
+Use a bounded fallback and report that redirection could not be verified.
+
+The system must not claim that it redirected successfully unless the Inbox destination has been verified.
+
+## 10. ALLOW ONE SHARED POST FROM TIKTOK DM
+
+Users are allowed to open and view one post shared through TikTok Direct Messages.
+
+Authorized navigation:
+
+`TikTok → Inbox → DM Conversation → Shared Post → Single Post Viewer`
+
+Rules:
+
+- The post must originate from a verified DM navigation context.
+- A temporary authorization token is created for that post-viewing session.
+- The token allows one post only.
+- The authorization must not expose For You, Following, Explore, or Search.
+- The user may watch or inspect the authorized post.
+- Vertical navigation to another post is prohibited.
+- The authorization must expire when the user exits the post or its originating DM context.
+
+After detecting an attempt to move to another post:
+
+1. Verify that the page transition is actually a content transition.
+2. Invalidate the current post authorization.
+3. Attempt to return to the originating conversation using a safe Back action.
+4. Verify the destination when possible.
+5. If recovery cannot be verified, use soft exit.
+
+After returning to the DM conversation, the user may manually select another shared post. This creates a new one-post authorization session.
+
+Never allow the previous authorization token to carry over to the next post.
+
+Do not treat normal scrolling within captions, comments, or other allowed panels as navigation to another post.
+
+## 11. ALLOW FRIENDS' TIKTOK STORIES
+
+Allow Stories from friends.
+
+Requirements:
+
+- The user can open and view permitted Stories.
+- The user can navigate through Stories where this does not enter a prohibited content-discovery surface.
+- The system must distinguish the Story viewer from an original post viewer.
+- Do not block a Story simply because it references another post.
+- Do not allow navigation from the Story to its original post.
+- If navigation to the original post is positively identified, use Back to return to the Story where safe.
+- If safe recovery is impossible, use soft exit.
+
+Do not restrict the TikTok Inbox merely because Stories are accessible through social-profile elements.
+
+## 12. TIKTOK STATE MACHINE
+
+Implement explicit states:
+
+- `UNKNOWN`
+- `TIKTOK_LAUNCHING`
+- `FOR_YOU`
+- `FOLLOWING`
+- `EXPLORE`
+- `SEARCH`
+- `INBOX`
+- `DM_CONVERSATION`
+- `DM_SHARED_POST`
+- `STORY_VIEWER`
+- `ORIGINAL_POST`
+- `RESTRICTED`
+- `RECOVERING`
+- `EXITING`
+
+Use verified state transitions.
+
+The classifier must use multiple available signals rather than a single text label.
+
+---
+
+# PART IV — INSTAGRAM PROTECTION ENGINE
+
+## 13. INSTAGRAM REELS BLOCKER OBJECTIVE
+
+The Instagram restriction engine must block Reels only.
+
+Do not block Instagram as a whole.
+
+The user must retain access to ordinary Instagram social functionality.
+
+Instagram target package:
+
+`com.instagram.android`
+
+The following Instagram features must remain available:
+
+- Home Feed.
+- Following Feed where available.
+- Stories.
+- Direct Message.
+- Group Chats.
+- Notes.
+- Profiles.
+- Photo Posts.
+- Carousel Posts.
+- Standard non-Reel videos.
+- Likes.
+- Comments.
+- Saved Posts.
+- Notifications.
+- Account Settings.
+- Other Instagram features unrelated to Reels.
+
+Do not classify every video as a Reel.
+
+## 14. BLOCK ALL UNAUTHORIZED REELS ENTRY POINTS
+
+Block:
+
+1. Dedicated Reels tab.
+2. Reels recommendation viewer.
+3. Reels accessed through Explore.
+4. Reels accessed through Search.
+5. Reels Friends surfaces.
+6. Reels Blends or comparable Reels recommendation experiences when identifiable.
+7. Other identifiable Reels-only discovery surfaces.
+8. Vertical navigation to subsequent Reels.
+
+When a prohibited Reel destination is identified:
+
+- Verify the page classification.
+- Verify whether a valid DM exception exists.
+- If no valid exception exists, execute soft exit.
+- Do not kill Instagram's process.
+- Do not close unrelated applications.
+
+### Important distinction
+
+Explore and Search themselves must remain usable for non-Reel content.
+
+Examples:
+
+- Opening Explore and browsing photos: ALLOWED.
+- Opening a profile from Search: ALLOWED.
+- Opening an ordinary photo post: ALLOWED.
+- Opening a carousel: ALLOWED.
+- Opening an identifiable Reel: BLOCKED unless authorized through DM.
+
+This rule is mandatory.
+
+## 15. INSTAGRAM DM SHARED REEL EXCEPTION
+
+This is the only exception to Reels blocking.
+
+Users may watch exactly one Reel shared through an Instagram private conversation.
+
+Authorized navigation:
+
+`Instagram → Direct Message → Conversation → Shared Reel → Single Reel Viewer`
+
+Rules:
+
+1. The user must open the Reel from a verified DM conversation.
+2. The system must verify the navigation origin.
+3. The system creates a temporary authorization token.
+4. The user may watch that Reel.
+5. The token applies only to the currently authorized Reel.
+6. The token does not permit access to the general Reels feed.
+7. The token must not authorize subsequent Reels.
+8. The authorization expires when the user leaves the Reel viewer or returns to another context.
+
+Do not use the presence of a DM screen as the only authorization condition.
+
+Require a verified transition from a conversation toward a shared Reel.
+
+## 16. STRICT ONE-REEL-ONLY RULE
+
+The user must not be able to scroll vertically from the authorized Reel to another Reel.
+
+Example:
+
+```text
+DM Conversation
+    │
+    ▼
+Shared Reel A
+    │
+    ▼
+Watch Reel A
+    │
+    ▼
+Attempt to swipe to Reel B
+    │
+    ▼
+BLOCK TRANSITION
+    │
+    ▼
+Return to originating DM
+```
+
+Expected results:
+
+- Reel A: ALLOWED.
+- Reel B: BLOCKED.
+- Reels Feed: BLOCKED.
+- Next Reel recommendation: BLOCKED.
+- Return to original conversation: ALLOWED.
+
+Monitor relevant accessibility events, including:
+
+- `TYPE_VIEW_SCROLLED`
+- `TYPE_WINDOW_STATE_CHANGED`
+- `TYPE_WINDOW_CONTENT_CHANGED`
+- Other verified events that help identify navigation transitions.
+
+Do not assume `TYPE_VIEW_SCROLLED` always represents a Reel transition.
+
+Distinguish:
+
+- Caption scrolling.
+- Comment scrolling.
+- Information panel scrolling.
+- Horizontal navigation.
+- Vertical Reel transitions.
+- Changes within the current Reel.
+- Actual replacement of the current Reel with another Reel.
+
+Use accessible content information, UI hierarchy, and navigation origin wherever available.
+
+When the next Reel is positively identified:
+
+1. Invalidate the current Reel token.
+2. Do not issue a new authorization token.
+3. Attempt to return to the originating DM conversation.
+4. Verify whether recovery was successful.
+5. If recovery is impossible, execute soft exit.
+
+The user may select another Reel through DM after returning to the conversation. That new Reel must receive a completely separate authorization token.
+
+### Critical Android limitation
+
+Android AccessibilityService events are not a universal pre-touch interception mechanism.
+
+Do not claim that every swipe can be cancelled before Instagram processes it.
+
+Do not use fake gesture interception, undocumented input hooks, or misleading implementations.
+
+Use supported accessibility observations to detect verified transitions and recover immediately.
+
+If a particular Instagram version exposes insufficient UI information, identify this as a tested technical limitation rather than claiming complete enforcement.
+
+## 17. INSTAGRAM PAGE CLASSIFICATION
+
+Create a separate Instagram state machine.
+
+Required states:
+
+- `INSTAGRAM_UNKNOWN`
+- `INSTAGRAM_LAUNCHING`
+- `INSTAGRAM_HOME_FEED`
+- `INSTAGRAM_FOLLOWING_FEED`
+- `INSTAGRAM_STORY_VIEWER`
+- `INSTAGRAM_DM_INBOX`
+- `INSTAGRAM_DM_CONVERSATION`
+- `INSTAGRAM_DM_SHARED_REEL`
+- `INSTAGRAM_REELS_VIEWER`
+- `INSTAGRAM_REELS_FEED`
+- `INSTAGRAM_EXPLORE`
+- `INSTAGRAM_SEARCH`
+- `INSTAGRAM_PROFILE`
+- `INSTAGRAM_STANDARD_POST`
+- `INSTAGRAM_CAROUSEL`
+- `INSTAGRAM_REEL_RESTRICTED`
+- `INSTAGRAM_RECOVERING`
+- `INSTAGRAM_EXITING`
+
+The state machine must differentiate ordinary Explore and Search from Reels viewers opened through those sections.
+
+Never assume that every video surface is a Reel.
+
+Use confidence-based classification.
+
+If a destination cannot be reliably identified, preserve unrelated normal Instagram usage and report the classification uncertainty.
+
+However, do not grant a DM Reel exception unless the DM origin is positively verified.
+
+---
+
+# PART V — UNIFIED ACCESSIBILITY SYSTEM
+
+## 18. SINGLE ACCESSIBILITY SERVICE
+
+Implement one unified AccessibilityService for both applications.
+
+Recommended class:
+
+`UnifiedAccessibilityService`
+
+Responsibilities:
+
+- Receive relevant Android accessibility events.
+- Identify the source application.
+- Route TikTok events to the TikTok handler.
+- Route Instagram events to the Instagram handler.
+- Ignore unrelated applications.
+- Maintain isolated per-application session state.
+- Execute only authorized restriction actions.
+
+Use supported Android APIs, including:
+
+- `AccessibilityService`
+- `AccessibilityEvent`
+- `AccessibilityNodeInfo`
+- `performGlobalAction`
+- `ACTION_CLICK` where appropriate.
+- Relevant accessibility configuration attributes.
+- `rootInActiveWindow` where permitted and available.
+
+Use narrowly scoped package visibility for the two target applications.
+
+Avoid `QUERY_ALL_PACKAGES` when specific package visibility declarations are sufficient.
+
+Do not use `getRunningTasks()` or private APIs to attempt to inspect foreground applications.
+
+Do not assume that the service remains active indefinitely. Provide status checking and clear instructions for manually enabling it again after system or vendor-level service termination.
+
+## 19. ACCESSIBILITY EVENT PROCESSING
+
+Use an event-processing pipeline:
+
+```text
+Android Accessibility Event
+        │
+        ▼
+Validate Source Package
+        │
+        ▼
+Identify Application
+        │
+        ├── TikTok
+        │      │
+        │      ▼
+        │  TikTok Event Handler
+        │      │
+        │      ▼
+        │  TikTok Policy Engine
+        │
+        └── Instagram
+               │
+               ▼
+          Instagram Event Handler
+               │
+               ▼
+          Instagram Policy Engine
+```
+
+Use:
+
+- Package name.
+- Event type.
+- Window information.
+- Accessibility node hierarchy.
+- Resource IDs where available.
+- Content descriptions.
+- Visible navigation labels.
+- Navigation origin.
+- Current restriction state.
+- Verified screen transitions.
+
+Do not rely on fixed screen coordinates as the primary identification method.
+
+Do not rely on unverified resource IDs.
+
+Do not hardcode assumptions about one particular TikTok or Instagram UI version.
+
+Do not store or expose the contents of private messages.
+
+Accessibility information must be inspected only as necessary to classify the page and enforce the user's configured restrictions.
+
+Use sanitized diagnostics. Never record message contents, usernames, credentials, OTPs, or private media content.
+
+---
+
+# PART VI — APP USER INTERFACE
+
+## 20. DESIGN LANGUAGE
+
+Create a professional, refined, minimal, and modern interface using Material 3.
+
+The interface should feel like a polished Android utility application.
+
+Use:
+- Clear typography.
+- Consistent spacing.
+- Rounded cards.
+- Subtle elevations.
+- Light and dark themes.
+- Accessible color contrast.
+- Responsive layouts.
+- Smooth but restrained animations.
+- Proper loading and error states.
+
+Do not imitate TikTok or Instagram's interface in a deceptive manner.
+
+## 21. DASHBOARD
+
+The main dashboard must show two separate protection modules.
+
+### TikTok Protection Card
+
+Display:
+
+- TikTok Installed.
+- TikTok Protection Enabled/Disabled.
+- Accessibility Service Status.
+- Inbox Redirection Status.
+- For You Restriction.
+- Following Restriction.
+- Explore Restriction.
+- Search Restriction.
+- DM Single-Post Exception.
+- Friends' Stories Exception.
+
+### Instagram Protection Card
+
+Display:
+
+- Instagram Installed.
+- Instagram Protection Enabled/Disabled.
+- Accessibility Service Status.
+- Reels Blocking Status.
+- DM Single-Reel Exception.
+- Vertical Reels Navigation Restriction.
+
+Use meaningful status indicators.
+
+Do not show a green success indicator when a function has not been verified.
+
+## 22. SETTINGS SCREEN
+
+Provide separate settings for each application.
+
+### TikTok Settings
+
+- Enable TikTok Protection.
+- Block For You.
+- Block Following.
+- Block Explore.
+- Block Search.
+- Redirect to Inbox.
+- Allow one shared post from DM.
+- Block vertical navigation to another post.
+- Allow Friends' Stories.
+- Block opening original posts from Stories.
+
+### Instagram Settings
+
+- Enable Instagram Protection.
+- Block Reels.
+- Block Reels recommendations.
+- Block Reels Friends surfaces.
+- Allow one Reel from DM.
+- Block vertical navigation to subsequent Reels.
+- Preserve all other Instagram features.
+
+All settings must be independently configurable.
+
+Turning Instagram Protection OFF must not disable TikTok Protection.
+
+Turning TikTok Protection OFF must not disable Instagram Protection.
+
+## 23. PERMISSION SETUP
+
+Create a clear onboarding process.
+
+Explain:
+
+1. Why the AccessibilityService is needed.
+2. Which two applications it monitors.
+3. Which information is temporarily inspected.
+4. Which actions it performs.
+5. What the service cannot guarantee.
+6. How the user can disable the service.
+
+Provide an explicit user action to open Android Accessibility Settings.
+
+Never silently enable or manipulate accessibility permissions.
+
+Never prevent users from disabling the service or uninstalling the application.
+
+## 24. DIAGNOSTICS SCREEN
+
+Display only non-sensitive technical information:
+
+- Android version.
+- Device manufacturer.
+- Application version.
+- TikTok package detection status.
+- Instagram package detection status.
+- AccessibilityService status.
+- Last detected page category.
+- Current restriction-engine state.
+- Redirect success/failure.
+- Recovery success/failure.
+- Last error category.
+- Build/version information.
+
+Never display private message content, usernames, passwords, or media.
+
+Do not retain sensitive accessibility node text in persistent logs.
+
+---
+
+# PART VII — STORAGE, PRIVACY, AND SECURITY
+
+## 25. LOCAL-FIRST DATA STORAGE
+
+Use DataStore Preferences for:
+
+- Protection toggles.
+- Feature restriction preferences.
+- Language.
+- Theme.
+- Onboarding completion.
+- User-approved configuration.
+- Non-sensitive diagnostic preferences.
+
+Persist settings across:
+
+- Application restarts.
+- Device restarts.
+- AccessibilityService reconnection.
+- Application upgrades.
+
+Session authorization tokens for DM posts and Reels must be temporary and must never be persisted across an unrelated application session or device restart.
+
+Do not create unnecessary databases.
+
+Do not use Firebase or cloud synchronization.
+
+## 26. PRIVACY GUARANTEES
+
+The application must not:
+
+- Collect DM contents.
+- Save messages.
+- Save usernames.
+- Capture media.
+- Record the display.
+- Record audio.
+- Read passwords.
+- Read authentication codes.
+- Upload accessibility data.
+- Track other applications.
+- Send device usage information to a remote server.
+- Sell or share user information.
+
+The application must function without an internet connection for its protection features.
+
+Request only the Android permissions that are genuinely necessary.
+
+Do not request:
+
+- Root permission.
+- VPN permission.
+- Contacts.
+- Location.
+- Camera.
+- Microphone.
+- Broad storage access.
+- Unnecessary notification access.
+- Unnecessary overlay permission.
+
+Keep Android package visibility restricted to the two target applications.
+
+---
+
+# PART VIII — COMPATIBILITY AND RELIABILITY
+
+## 27. ANDROID COMPATIBILITY
+
+Design the application for the widest practical range of Android devices.
+
+Consider:
+
+- Different Android API levels.
+- Different screen sizes.
+- Different resolutions.
+- Different navigation methods.
+- Gesture navigation.
+- Three-button navigation.
+- Battery optimization.
+- Background process restrictions.
+- Different OEM implementations.
+- TikTok regional variations.
+- Instagram regional variations.
+- Different application versions.
+- Indonesian and English UI labels.
+
+Do not advertise universal compatibility unless it has actually been verified.
+
+Maintain a compatibility matrix documenting:
+
+- Minimum supported Android version.
+- Tested Android versions.
+- Tested device models.
+- Tested TikTok versions.
+- Tested Instagram versions.
+- Known limitations.
+
+Ensure that a failure in one protection engine does not crash the other engine or the dashboard.
+
+## 28. ERROR HANDLING
+
+Implement:
+
+- Null safety.
+- Lifecycle-safe service management.
+- Coroutines with appropriate scopes.
+- Bounded retries.
+- Debouncing.
+- Race-condition protection.
+- State transition validation.
+- Exception handling.
+- Resource cleanup.
+- Memory leak prevention.
+- ANR prevention.
+- Graceful recovery after service disconnection.
+
+Avoid long-running synchronous operations inside accessibility event callbacks.
+
+Do not use arbitrary delays as the main method of verifying navigation.
+
+Prefer event-driven processing and verified state transitions.
+
+Never leave the application in an infinite redirect loop.
+
+Never execute a soft exit repeatedly for the same already-handled event.
+
+---
+
+# PART IX — TESTING AND QUALITY ASSURANCE
+
+## 29. AUTOMATED TESTING
+
+Create unit tests for:
+
+- TikTok Page Classifier.
+- Instagram Page Classifier.
+- TikTok State Machine.
+- Instagram State Machine.
+- Package Event Router.
+- Restriction Coordinator.
+- DM Authorization Manager.
+- One-Post Session Manager.
+- One-Reel Session Manager.
+- Scroll Transition Detection.
+- Settings Persistence.
+- Session Token Expiration.
+- Recovery Logic.
+- Debounce and Retry Logic.
+
+Use deterministic test fixtures.
+
+Include tests for unknown pages, duplicated events, delayed events, event ordering, and application transitions.
+
+## 30. TIKTOK TEST MATRIX
+
+Test these scenarios:
+
+1. Launch TikTok.
+2. Verify initial navigation to Inbox.
+3. Open TikTok through a notification.
+4. Open TikTok through an external link.
+5. Attempt to access For You.
+6. Attempt to access Following.
+7. Attempt to access Explore.
+8. Attempt to access Search.
+9. Open Inbox.
+10. Open a private conversation.
+11. Open a shared post.
+12. Watch the authorized post.
+13. Attempt vertical navigation to another post.
+14. Return to the originating conversation.
+15. Open a different shared post.
+16. Verify the previous token is invalid.
+17. Open a friend's Story.
+18. Attempt to open the original post linked to that Story.
+19. Verify recovery to the permitted Story.
+20. Navigate back to Inbox.
+
+## 31. INSTAGRAM TEST MATRIX
+
+### Normal Usage
+
+1. Launch Instagram.
+2. Open Home Feed.
+3. Scroll Home Feed.
+4. Open Stories.
+5. Open profiles.
+6. Open photo posts.
+7. Open carousel posts.
+8. Open ordinary video posts.
+9. Open Explore.
+10. Search for accounts.
+11. Use Direct Messages.
+12. Use Group Chats.
+
+All these functions must remain usable when Reels Protection is active, except when the selected content is positively classified as a prohibited Reel.
+
+### Reels Blocking
+
+13. Open the Reels tab.
+14. Open a Reel through Explore.
+15. Open a Reel through Search.
+16. Open Reels Friends surfaces.
+17. Open Reels Blends if available.
+18. Attempt vertical navigation to another Reel.
+19. Verify a soft exit is performed when appropriate.
+
+### DM Exception
+
+20. Open an Instagram DM conversation.
+21. Open a Reel shared in that conversation.
+22. Verify that exactly one Reel is permitted.
+23. Watch the Reel.
+24. Attempt to swipe to the next Reel.
+25. Verify that authorization is invalidated on content transition.
+26. Verify recovery to the original conversation.
+27. Open a second shared Reel.
+28. Verify that a new, independent authorization is created.
+29. Verify that the general Reels tab remains blocked.
+
+## 32. CROSS-APPLICATION REGRESSION TESTING
+
+Test:
+
+- TikTok and Instagram running in alternating sessions.
+- Switching from TikTok to Instagram.
+- Switching from Instagram to TikTok.
+- Repeated application launches.
+- AccessibilityService reconnection.
+- Android restart.
+- Application updates.
+- Service disabled by the user.
+- Service stopped by the operating system.
+- Both protection engines enabled.
+- Only TikTok enabled.
+- Only Instagram enabled.
+- Both protection engines disabled.
+
+Confirm that no cross-application state contamination occurs.
+
+## 33. TESTING HONESTY
+
+Do not fabricate test results.
+
+Do not claim an actual phone test when only an emulator test was performed.
+
+Do not claim that all Instagram or TikTok versions are supported after testing only one version.
+
+Clearly separate:
+
+- Unit-tested functionality.
+- Emulator-tested functionality.
+- Real-device-tested functionality.
+- Not-yet-tested functionality.
+- Technically limited functionality.
+
+Prioritize correctness over claiming complete functionality.
+
+---
+
+# PART X — BUILD AND FINAL DELIVERABLE
+
+## 34. REQUIRED BUILD OUTPUT
+
+Produce a complete Android Studio-compatible project.
+
+Required deliverables:
+
+1. Full Kotlin source code.
+2. Gradle Kotlin DSL configuration.
+3. AndroidManifest.xml.
+4. AccessibilityService configuration XML.
+5. Jetpack Compose interface.
+6. Material 3 theme.
+7. DataStore implementation.
+8. TikTok Protection Engine.
+9. Instagram Protection Engine.
+10. Unified AccessibilityService.
+11. Unit tests.
+12. Applicable instrumentation tests.
+13. README documentation.
+14. Android compatibility documentation.
+15. Technical limitations report.
+16. Test results.
+17. Installable APK.
+
+## 35. BUILD VALIDATION
+
+Before delivering the APK:
+
+Run the appropriate build and verification tasks, including:
+
+```bash
+./gradlew clean
+./gradlew test
+./gradlew lint
+./gradlew assembleDebug
+```
+
+Use the available Android SDK and Gradle configuration. If any command is unsupported in the environment, document the exact reason and use the closest valid equivalent.
+
+Fix all actionable:
+
+- Compilation errors.
+- Dependency errors.
+- Manifest errors.
+- Kotlin errors.
+- Gradle errors.
+- Lint issues.
+- Unit test failures.
+- Runtime exceptions.
+- Resource conflicts.
+
+Do not use fake placeholder implementations to make the build pass.
+
+Do not suppress errors without explaining why.
+
+Produce the debug APK at the standard output location:
+
+`app/build/outputs/apk/debug/app-debug.apk`
+
+Verify that this exact file exists.
+
+If the environment supports a real Android emulator, install the APK and perform launch and basic smoke tests.
+
+If a signed release APK is also requested or generated, use a legitimate signing configuration. Never fabricate a release signature or embed private signing credentials in source control.
+
+## 36. INSTALLATION DOCUMENTATION
+
+Include clear steps for:
+
+1. Downloading the APK.
+2. Installing it on Android.
+3. Opening TikTok Inbox Guard.
+4. Enabling AccessibilityService manually.
+5. Enabling TikTok Protection.
+6. Enabling Instagram Protection.
+7. Verifying both services.
+8. Testing each restriction.
+9. Disabling protection when needed.
+
+Explain that Android and individual device manufacturers may terminate background services and that the user may need to re-enable the service.
+
+## 37. FINAL EXECUTION INSTRUCTIONS
+
+Start by establishing the Android project structure.
+
+Then implement the entire application.
+
+Do not stop after creating a dashboard.
+
+Do not deliver only a frontend.
+
+Do not deliver a web app.
+
+Do not replace native Android with WebView.
+
+Do not omit one of the two restriction engines.
+
+Do not claim unsupported functionality.
+
+Do not leave critical functions as TODO comments.
+
+Do not use mock data as evidence of a working protection mechanism.
+
+Use the Android emulator for available testing and document all remaining physical-device validation.
+
+If one specific feature cannot be implemented reliably using public Android APIs, explain the limitation and implement the closest safe, technically honest alternative without compromising the rest of the application.
+
+### FINAL DEFINITION OF DONE
+
+The task is complete only when:
+
+- One native Android project exists.
+- One APK can be built.
+- TikTok and Instagram are handled by separate policy engines.
+- TikTok opens toward Inbox whenever a new session is entered, where the actual UI permits verified navigation.
+- TikTok For You, Following, Explore, and Search are restricted.
+- One shared TikTok DM post is allowed per viewing session.
+- TikTok friends' Stories remain available without opening their original posts.
+- Instagram Reels discovery is restricted.
+- Other Instagram features remain available.
+- One Instagram DM-shared Reel is allowed per viewing session.
+- Vertical navigation to subsequent Reels is restricted using verifiable supported events.
+- Session tokens expire correctly.
+- Both protection systems can be enabled and disabled independently.
+- User privacy is preserved.
+- The APK passes the available build and test checks.
+- All limitations and unverified behaviors are documented.
+
+**PRIMARY OBJECTIVE: DELIVER ONE STABLE, NATIVE, INSTALLABLE ANDROID APK THAT COMBINES TIKTOK INBOX GUARD AND INSTAGRAM REELS BLOCKER WITHOUT COMPROMISING THE NORMAL MESSAGING AND SOCIAL FUNCTIONS THAT ARE EXPLICITLY ALLOWED.**
+
+**QUALITY STANDARD: MAXIMUM PRACTICAL RELIABILITY, NO KNOWN UNRESOLVED BUILD ERRORS, NO FABRICATED TEST RESULTS, NO FAKE FEATURES, AND NO UNDOCUMENTED SECURITY BYPASSES.**

@@ -1,0 +1,161 @@
+<resources>
+    <string name="app_name">TikTok Inbox Guard</string>
+    <string name="accessibility_service_label">Layanan TikTok Inbox Guard</string>
+    <string name="accessibility_service_description">Memantau layar aktif di TikTok (com.zhiliaoapp.musically) dan Instagram (com.instagram.android) secara lokal di perangkat untuk membatasi feed penemuan dan Reels sambil menjaga Kotak Masuk, DM, dan Story teman. Isi pesan pribadi tidak pernah disimpan atau dikirim.</string>
+
+    <!-- Navigation -->
+    <string name="nav_dashboard">Dasbor</string>
+    <string name="nav_settings">Setelan</string>
+    <string name="nav_permissions">Izin</string>
+    <string name="nav_diagnostics">Diagnostik</string>
+    <string name="nav_about">Tentang</string>
+
+    <!-- Service Banner & Status -->
+    <string name="service_status_title">Layanan Aksesibilitas Terpadu</string>
+    <string name="service_status_active">Aktif &amp; Terhubung</string>
+    <string name="service_status_enabled_unbound">Aktif di Setelan (Menghubungkan ulang…)</string>
+    <string name="service_status_disabled">Nonaktif — Perlu Pengaturan Manual</string>
+    <string name="service_open_settings">Buka Setelan Aksesibilitas</string>
+    <string name="service_review_permissions">Lihat Penjelasan</string>
+    <string name="service_banner_hint">TikTok Inbox Guard menggunakan satu AccessibilityService transparan untuk memeriksa sinyal struktur UI hanya di TikTok dan Instagram. Anda dapat menonaktifkannya kapan saja di Setelan Android.</string>
+
+    <!-- Status Badges -->
+    <string name="status_installed">Terpasang</string>
+    <string name="status_not_installed">Belum Terpasang</string>
+    <string name="status_enabled">Aktif</string>
+    <string name="status_disabled">Nonaktif</string>
+    <string name="status_verified">Terverifikasi</string>
+    <string name="status_unverified">Belum Terverifikasi</string>
+    <string name="status_active">Aktif</string>
+    <string name="status_inactive">Tidak Aktif</string>
+    <string name="status_allowed">Diizinkan</string>
+    <string name="status_blocked">Diblokir</string>
+    <string name="status_waiting_service">Menunggu Layanan</string>
+
+    <!-- Dashboard Cards -->
+    <string name="dashboard_hero_subtitle">Dua mesin perlindungan lokal yang terisolasi dalam satu layanan terpadu.</string>
+    <string name="tiktok_card_title">Perlindungan TikTok</string>
+    <string name="tiktok_card_package">com.zhiliaoapp.musically</string>
+    <string name="instagram_card_title">Perlindungan Instagram</string>
+    <string name="instagram_card_package">com.instagram.android</string>
+
+    <string name="label_app_installed">Aplikasi Target</string>
+    <string name="label_protection_toggle">Mesin Perlindungan</string>
+    <string name="label_accessibility_status">Layanan Aksesibilitas</string>
+    <string name="label_inbox_redirection">Pengalihan Kotak Masuk</string>
+    <string name="label_for_you_restriction">Pembatasan Untuk Anda</string>
+    <string name="label_following_restriction">Pembatasan Mengikuti</string>
+    <string name="label_explore_restriction">Pembatasan Jelajahi</string>
+    <string name="label_search_restriction">Pembatasan Pencarian</string>
+    <string name="label_dm_single_post">Pengecualian 1 Post DM</string>
+    <string name="label_stories_exception">Pengecualian Story Teman</string>
+    <string name="label_reels_blocking">Pemblokiran Reels</string>
+    <string name="label_dm_single_reel">Pengecualian 1 Reel DM</string>
+    <string name="label_vertical_reels_guard">Penjaga Geser Vertikal Reels</string>
+    <string name="action_configure_tiktok">Atur TikTok</string>
+    <string name="action_configure_instagram">Atur Instagram</string>
+
+    <!-- Settings Screen -->
+    <string name="settings_tab_tiktok">TikTok</string>
+    <string name="settings_tab_instagram">Instagram</string>
+    <string name="settings_tab_general">Umum</string>
+    <string name="settings_isolation_note">Mesin TikTok dan Instagram sepenuhnya terisolasi. Mengubah satu tidak memengaruhi yang lain.</string>
+
+    <string name="setting_tiktok_enable">Aktifkan Perlindungan TikTok</string>
+    <string name="setting_tiktok_enable_desc">Terapkan navigasi fokus Kotak Masuk dan blokir feed penemuan di TikTok.</string>
+    <string name="setting_tiktok_block_for_you">Blokir Feed Untuk Anda (For You)</string>
+    <string name="setting_tiktok_block_for_you_desc">Keluar lunak dari TikTok jika halaman Untuk Anda terdeteksi.</string>
+    <string name="setting_tiktok_block_following">Blokir Feed Mengikuti (Following)</string>
+    <string name="setting_tiktok_block_following_desc">Keluar lunak saat berpindah ke feed Mengikuti.</string>
+    <string name="setting_tiktok_block_explore">Blokir Jelajahi (Explore)</string>
+    <string name="setting_tiktok_block_explore_desc">Batasi halaman Jelajahi dan Temukan tanpa mengganggu Kotak Masuk.</string>
+    <string name="setting_tiktok_block_search">Blokir Pencarian TikTok</string>
+    <string name="setting_tiktok_block_search_desc">Blokir pencarian dalam TikTok tanpa memengaruhi pencarian sistem Android.</string>
+    <string name="setting_tiktok_redirect_inbox">Arahkan Otomatis ke Kotak Masuk</string>
+    <string name="setting_tiktok_redirect_inbox_desc">Coba navigasi terverifikasi ke Kotak Masuk saat sesi baru TikTok dibuka.</string>
+    <string name="setting_tiktok_allow_dm_post">Izinkan Satu Postingan dari DM</string>
+    <string name="setting_tiktok_allow_dm_post_desc">Berikan token sementara satu postingan saat dibuka dari percakapan DM.</string>
+    <string name="setting_tiktok_block_vertical_post">Blokir Geser Vertikal ke Post Berikutnya</string>
+    <string name="setting_tiktok_block_vertical_post_desc">Cabut token dan kembali ke DM jika perpindahan ke postingan lain terdeteksi.</string>
+    <string name="setting_tiktok_allow_stories">Izinkan Story Teman</string>
+    <string name="setting_tiktok_allow_stories_desc">Izinkan menonton Story teman tanpa memblokir akses profil di Kotak Masuk.</string>
+    <string name="setting_tiktok_block_story_origin">Blokir Postingan Asli dari Story</string>
+    <string name="setting_tiktok_block_story_origin_desc">Kembali dengan aman ke Story jika membuka postingan asli tertaut terdeteksi.</string>
+
+    <string name="setting_ig_enable">Aktifkan Perlindungan Instagram</string>
+    <string name="setting_ig_enable_desc">Batasi penemuan Reels sambil menjaga Beranda, Story, dan DM tetap berfungsi.</string>
+    <string name="setting_ig_block_reels">Blokir Tab &amp; Pemutar Reels</string>
+    <string name="setting_ig_block_reels_desc">Keluar lunak dari pemutar Reels tidak sah dari Tab, Jelajahi, atau Pencarian.</string>
+    <string name="setting_ig_block_recommendations">Blokir Rekomendasi Reels</string>
+    <string name="setting_ig_block_recommendations_desc">Batasi aliran rekomendasi Reels dan Blend saat dapat diidentifikasi.</string>
+    <string name="setting_ig_block_friends">Blokir Permukaan Reels Teman</string>
+    <string name="setting_ig_block_friends_desc">Batasi permukaan penemuan Reels Teman saat dapat diidentifikasi.</string>
+    <string name="setting_ig_allow_dm_reel">Izinkan Satu Reel dari DM</string>
+    <string name="setting_ig_allow_dm_reel_desc">Berikan token satu Reel sementara hanya jika dibuka dari percakapan DM terverifikasi.</string>
+    <string name="setting_ig_block_vertical_reel">Blokir Geser Vertikal ke Reel Berikutnya</string>
+    <string name="setting_ig_block_vertical_reel_desc">Cabut token dan kembali ke DM jika perpindahan ke Reel lain terdeteksi.</string>
+    <string name="setting_ig_preserve_social">Pertahankan Fitur Instagram Lainnya</string>
+    <string name="setting_ig_preserve_social_desc">Beranda, Story, DM, Obrolan Grup, Catatan, Profil, Foto, Karosel, dan video biasa tetap tersedia.</string>
+
+    <string name="setting_general_theme">Tampilan</string>
+    <string name="theme_system">Ikuti Sistem</string>
+    <string name="theme_light">Terang</string>
+    <string name="theme_dark">Gelap</string>
+    <string name="setting_general_language">Bahasa</string>
+    <string name="lang_system">Ikuti Sistem</string>
+    <string name="lang_english">English</string>
+    <string name="lang_indonesian">Bahasa Indonesia</string>
+    <string name="setting_general_diagnostics_timeline">Catat Transisi Status Tersanitasi</string>
+    <string name="setting_general_diagnostics_timeline_desc">Simpan nama status dan hasil non-sensitif di memori untuk Diagnostik (tanpa isi pesan).</string>
+
+    <!-- Permissions / Onboarding -->
+    <string name="permissions_title">Penjelasan &amp; Izin Aksesibilitas</string>
+    <string name="permissions_intro">Tinjau cara kerja TikTok Inbox Guard sebelum mengaktifkan izin sistem.</string>
+    <string name="perm_1_title">1. Mengapa AccessibilityService Diperlukan</string>
+    <string name="perm_1_body">API publik Android tidak mengizinkan satu aplikasi memodifikasi layar aplikasi lain. AccessibilityService memungkinkan pembacaan sinyal struktur UI dan memicu aksi Kembali atau Beranda standar.</string>
+    <string name="perm_2_title">2. Hanya Memantau Dua Aplikasi</string>
+    <string name="perm_2_body">Layanan ini dibatasi secara ketat hanya untuk TikTok (com.zhiliaoapp.musically) dan Instagram (com.instagram.android). Aplikasi lain diabaikan sepenuhnya.</string>
+    <string name="perm_3_title">3. Pemeriksaan UI Sementara</string>
+    <string name="perm_3_body">Hanya label navigasi, ID tampilan, status terpilih, dan sinyal gulir yang diperiksa di memori untuk mengenali layar aktif. Isi DM, nama pengguna, kata sandi, OTP, dan media tidak pernah dikumpulkan.</string>
+    <string name="perm_4_title">4. Tindakan yang Dilakukan</string>
+    <string name="perm_4_body">Menekan tab Kotak Masuk terverifikasi saat TikTok dibuka, memicu Kembali untuk pemulihan ke DM/Story, atau memicu Beranda (keluar lunak) saat feed terlarang teridentifikasi pasti. Tidak pernah memaksa berhenti proses.</string>
+    <string name="perm_5_title">5. Keterbatasan Teknis yang Jujur</string>
+    <string name="perm_5_body">Peristiwa aksesibilitas terjadi setelah UI diperbarui, bukan pembatalan sentuhan sebelum diproses. Pembaruan aplikasi pihak ketiga atau penghemat baterai OEM dapat memengaruhi deteksi atau menghentikan layanan.</string>
+    <string name="perm_6_title">6. Kendali Penuh Pengguna</string>
+    <string name="perm_6_body">Anda dapat menonaktifkan salah satu mesin di aplikasi ini, mematikan AccessibilityService di Setelan Android, atau mencopot aplikasi kapan saja.</string>
+    <string name="perm_mark_reviewed">Tandai Penjelasan Sudah Dibaca</string>
+    <string name="perm_reviewed_badge">Penjelasan Telah Dibaca</string>
+    <string name="perm_oem_tip_title">Catatan OEM &amp; Penghemat Baterai</string>
+    <string name="perm_oem_tip_body">Beberapa produsen perangkat mematikan layanan latar belakang secara agresif. Jika perlindungan berhenti, buka kembali Setelan Aksesibilitas Android dan aktifkan ulang Layanan TikTok Inbox Guard.</string>
+
+    <!-- Diagnostics Screen -->
+    <string name="diagnostics_title">Diagnostik Tersanitasi</string>
+    <string name="diagnostics_privacy_note">Hanya telemetri aman privasi: menampilkan deteksi paket, state machine mesin perlindungan, dan kategori hasil. Tanpa pesan pribadi, nama pengguna, atau teks node.</string>
+    <string name="diag_device_info">Perangkat &amp; Lingkungan Build</string>
+    <string name="diag_android_version">Versi Android</string>
+    <string name="diag_manufacturer">Produsen Perangkat</string>
+    <string name="diag_app_version">Versi Aplikasi</string>
+    <string name="diag_min_target_sdk">Dukungan SDK</string>
+    <string name="diag_service_health">Status Layanan &amp; Paket</string>
+    <string name="diag_events_processed">Peristiwa Diproses (Sesi)</string>
+    <string name="diag_tiktok_engine">Status Mesin TikTok</string>
+    <string name="diag_instagram_engine">Status Mesin Instagram</string>
+    <string name="diag_current_state">Status Saat Ini</string>
+    <string name="diag_last_category">Kategori Halaman Terakhir</string>
+    <string name="diag_redirect_outcome">Hasil Pengalihan</string>
+    <string name="diag_recovery_outcome">Hasil Pemulihan</string>
+    <string name="diag_last_error">Kategori Kesalahan Terakhir</string>
+    <string name="diag_timeline_title">Linimasa Status Tersanitasi</string>
+    <string name="diag_timeline_empty">Belum ada transisi status yang tercatat pada sesi ini.</string>
+    <string name="diag_clear_timeline">Atur Ulang Telemetri Sesi</string>
+
+    <!-- About Screen -->
+    <string name="about_title">Tentang &amp; Catatan Teknis</string>
+    <string name="about_summary">TikTok Inbox Guard menggabungkan dua mesin pembatasan lokal yang independen dalam satu APK native Kotlin &amp; Jetpack Compose.</string>
+    <string name="about_privacy_title">Jaminan Privasi &amp; Offline Ketat</string>
+    <string name="about_privacy_body">• Beroperasi 100% offline tanpa izin internet.\n• Tanpa Firebase, sinkronisasi cloud, SDK analitik, atau panggilan API AI.\n• Token postingan/Reel DM sementara hanya ada di memori dan kedaluwarsa saat keluar atau berpindah aplikasi.\n• Tidak pernah membaca kontak, lokasi, kamera, mikrofon, atau penyimpanan.</string>
+    <string name="about_limitations_title">Keterbatasan Teknis API Publik</string>
+    <string name="about_limitations_body">• Keluar lunak menggunakan GLOBAL_ACTION_HOME, bukan force-stop.\n• Pemblokiran geser bereaksi segera setelah transisi gulir/konten terverifikasi, bukan pembatalan pra-sentuhan.\n• Perubahan UI pada pembaruan TikTok atau Instagram mendatang dapat menurunkan keyakinan klasifikasi; layar yang tidak pasti tetap dibiarkan aman demi menjaga perpesanan.</string>
+    <string name="about_compat_title">Ringkasan Kompatibilitas</string>
+    <string name="about_compat_body">• Minimum SDK: Android 7.0 (API 24)\n• Target/Compile SDK: Android 16 (API 36)\n• Mendukung Potret, Lanskap, Navigasi Gestur &amp; 3-Tombol, tema Terang/Gelap M3, serta label Bahasa Indonesia dan Inggris.</string>
+</resources>

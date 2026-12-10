@@ -1,0 +1,161 @@
+<resources>
+    <string name="app_name">TikTok Inbox Guard</string>
+    <string name="accessibility_service_label">TikTok Inbox Guard Service</string>
+    <string name="accessibility_service_description">Monitors active screens in TikTok (com.zhiliaoapp.musically) and Instagram (com.instagram.android) locally on-device to restrict discovery feeds and Reels while preserving Inbox, Direct Messages, and friends\' Stories. Private message content is never stored or transmitted.</string>
+
+    <!-- Navigation -->
+    <string name="nav_dashboard">Dashboard</string>
+    <string name="nav_settings">Settings</string>
+    <string name="nav_permissions">Permissions</string>
+    <string name="nav_diagnostics">Diagnostics</string>
+    <string name="nav_about">About</string>
+
+    <!-- Service Banner & Status -->
+    <string name="service_status_title">Unified Accessibility Guard</string>
+    <string name="service_status_active">Active &amp; Connected</string>
+    <string name="service_status_enabled_unbound">Enabled in Settings (Reconnecting…)</string>
+    <string name="service_status_disabled">Disabled — Manual Setup Required</string>
+    <string name="service_open_settings">Open Accessibility Settings</string>
+    <string name="service_review_permissions">Review Disclosure</string>
+    <string name="service_banner_hint">TikTok Inbox Guard uses one transparent AccessibilityService to inspect structural UI cues only within TikTok and Instagram. You can disable it anytime in Android Settings.</string>
+
+    <!-- Status Badges -->
+    <string name="status_installed">Installed</string>
+    <string name="status_not_installed">Not Installed</string>
+    <string name="status_enabled">Enabled</string>
+    <string name="status_disabled">Disabled</string>
+    <string name="status_verified">Verified</string>
+    <string name="status_unverified">Unverified</string>
+    <string name="status_active">Active</string>
+    <string name="status_inactive">Inactive</string>
+    <string name="status_allowed">Allowed</string>
+    <string name="status_blocked">Blocked</string>
+    <string name="status_waiting_service">Awaiting Service</string>
+
+    <!-- Dashboard Cards -->
+    <string name="dashboard_hero_subtitle">Two isolated local protection engines running under one unified service.</string>
+    <string name="tiktok_card_title">TikTok Protection</string>
+    <string name="tiktok_card_package">com.zhiliaoapp.musically</string>
+    <string name="instagram_card_title">Instagram Protection</string>
+    <string name="instagram_card_package">com.instagram.android</string>
+
+    <string name="label_app_installed">Target App</string>
+    <string name="label_protection_toggle">Protection Engine</string>
+    <string name="label_accessibility_status">Accessibility Service</string>
+    <string name="label_inbox_redirection">Inbox Redirection</string>
+    <string name="label_for_you_restriction">For You Restriction</string>
+    <string name="label_following_restriction">Following Restriction</string>
+    <string name="label_explore_restriction">Explore Restriction</string>
+    <string name="label_search_restriction">Search Restriction</string>
+    <string name="label_dm_single_post">DM Single-Post Exception</string>
+    <string name="label_stories_exception">Friends\' Stories Exception</string>
+    <string name="label_reels_blocking">Reels Blocking</string>
+    <string name="label_dm_single_reel">DM Single-Reel Exception</string>
+    <string name="label_vertical_reels_guard">Vertical Reels Navigation Guard</string>
+    <string name="action_configure_tiktok">Configure TikTok</string>
+    <string name="action_configure_instagram">Configure Instagram</string>
+
+    <!-- Settings Screen -->
+    <string name="settings_tab_tiktok">TikTok</string>
+    <string name="settings_tab_instagram">Instagram</string>
+    <string name="settings_tab_general">General</string>
+    <string name="settings_isolation_note">TikTok and Instagram engines are strictly isolated. Changing one does not affect the other.</string>
+
+    <string name="setting_tiktok_enable">Enable TikTok Protection</string>
+    <string name="setting_tiktok_enable_desc">Enforce Inbox-first navigation and block discovery feeds inside TikTok.</string>
+    <string name="setting_tiktok_block_for_you">Block For You Feed</string>
+    <string name="setting_tiktok_block_for_you_desc">Soft-exit TikTok if the For You feed is detected.</string>
+    <string name="setting_tiktok_block_following">Block Following Feed</string>
+    <string name="setting_tiktok_block_following_desc">Soft-exit when switching to the Following feed.</string>
+    <string name="setting_tiktok_block_explore">Block Explore</string>
+    <string name="setting_tiktok_block_explore_desc">Restrict Explore and Discover surfaces while keeping Inbox intact.</string>
+    <string name="setting_tiktok_block_search">Block TikTok Search</string>
+    <string name="setting_tiktok_block_search_desc">Block in-app TikTok Search without affecting Android system search.</string>
+    <string name="setting_tiktok_redirect_inbox">Auto-Redirect to Inbox</string>
+    <string name="setting_tiktok_redirect_inbox_desc">Attempt verified navigation to Inbox when a new TikTok session opens.</string>
+    <string name="setting_tiktok_allow_dm_post">Allow One Shared Post from DM</string>
+    <string name="setting_tiktok_allow_dm_post_desc">Issue a temporary single-post token when opened from a DM conversation.</string>
+    <string name="setting_tiktok_block_vertical_post">Block Vertical Swipe to Next Post</string>
+    <string name="setting_tiktok_block_vertical_post_desc">Invalidate token and return to DM if navigation to another post is detected.</string>
+    <string name="setting_tiktok_allow_stories">Allow Friends\' Stories</string>
+    <string name="setting_tiktok_allow_stories_desc">Permit viewing friends\' Stories without blocking Inbox profile access.</string>
+    <string name="setting_tiktok_block_story_origin">Block Original Post from Stories</string>
+    <string name="setting_tiktok_block_story_origin_desc">Return safely to the Story if opening the linked original post is detected.</string>
+
+    <string name="setting_ig_enable">Enable Instagram Protection</string>
+    <string name="setting_ig_enable_desc">Restrict Reels discovery while keeping Home Feed, Stories, and DMs usable.</string>
+    <string name="setting_ig_block_reels">Block Reels Tab &amp; Viewer</string>
+    <string name="setting_ig_block_reels_desc">Soft-exit unauthorized Reels viewers opened from Tabs, Explore, or Search.</string>
+    <string name="setting_ig_block_recommendations">Block Reels Recommendations</string>
+    <string name="setting_ig_block_recommendations_desc">Restrict Reels recommendation streams and Blends when identifiable.</string>
+    <string name="setting_ig_block_friends">Block Reels Friends Surfaces</string>
+    <string name="setting_ig_block_friends_desc">Restrict Reels Friends discovery surfaces when identifiable.</string>
+    <string name="setting_ig_allow_dm_reel">Allow One Shared Reel from DM</string>
+    <string name="setting_ig_allow_dm_reel_desc">Grant a temporary one-Reel token only when opened from a verified DM thread.</string>
+    <string name="setting_ig_block_vertical_reel">Block Vertical Swipe to Next Reel</string>
+    <string name="setting_ig_block_vertical_reel_desc">Invalidate token and return to DM if navigating to another Reel is detected.</string>
+    <string name="setting_ig_preserve_social">Preserve All Other Instagram Features</string>
+    <string name="setting_ig_preserve_social_desc">Home Feed, Stories, DMs, Group Chats, Notes, Profiles, Photos, Carousels, and standard videos remain available.</string>
+
+    <string name="setting_general_theme">Appearance</string>
+    <string name="theme_system">System Default</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_dark">Dark</string>
+    <string name="setting_general_language">Language</string>
+    <string name="lang_system">System Default</string>
+    <string name="lang_english">English</string>
+    <string name="lang_indonesian">Bahasa Indonesia</string>
+    <string name="setting_general_diagnostics_timeline">Record Sanitized State Transitions</string>
+    <string name="setting_general_diagnostics_timeline_desc">Store non-sensitive state names and outcomes in memory for Diagnostics (never message text).</string>
+
+    <!-- Permissions / Onboarding -->
+    <string name="permissions_title">Accessibility Disclosure &amp; Setup</string>
+    <string name="permissions_intro">Review how TikTok Inbox Guard operates before enabling the system permission.</string>
+    <string name="perm_1_title">1. Why AccessibilityService is Needed</string>
+    <string name="perm_1_body">Public Android APIs do not allow one app to modify or filter screens inside another app. AccessibilityService lets this app read structural UI cues and trigger standard Back or Home actions.</string>
+    <string name="perm_2_title">2. Two Monitored Applications Only</string>
+    <string name="perm_2_body">The service is strictly scoped to TikTok (com.zhiliaoapp.musically) and Instagram (com.instagram.android). Unrelated apps are completely ignored.</string>
+    <string name="perm_3_title">3. Temporary UI Inspection</string>
+    <string name="perm_3_body">Only navigation labels, view IDs, selection states, and scroll cues are inspected in memory to identify the current screen. Private DM text, usernames, passwords, OTPs, and media are never collected or saved.</string>
+    <string name="perm_4_title">4. Actions Performed</string>
+    <string name="perm_4_body">Clicks a verified Inbox tab on TikTok launch, triggers Back to return to DM/Story during recovery, or triggers Home (soft exit) when a restricted feed is positively identified. It never force-stops processes.</string>
+    <string name="perm_5_title">5. Honest Technical Limitations</string>
+    <string name="perm_5_body">Accessibility events occur after UI updates, not as pre-touch gesture cancellation. Third-party app updates or OEM battery optimizations can affect detection or terminate background services.</string>
+    <string name="perm_6_title">6. Full User Control</string>
+    <string name="perm_6_body">You can disable either protection engine inside this app, turn off AccessibilityService in Android Settings, or uninstall the app at any time.</string>
+    <string name="perm_mark_reviewed">Mark Disclosure Reviewed</string>
+    <string name="perm_reviewed_badge">Disclosure Reviewed</string>
+    <string name="perm_oem_tip_title">OEM &amp; Battery Optimization Note</string>
+    <string name="perm_oem_tip_body">Some device manufacturers terminate background AccessibilityServices aggressively. If protection stops working, reopen Android Accessibility Settings and re-enable TikTok Inbox Guard Service.</string>
+
+    <!-- Diagnostics Screen -->
+    <string name="diagnostics_title">Sanitized Diagnostics</string>
+    <string name="diagnostics_privacy_note">Privacy-safe telemetry only: displays package detection, engine state machines, and outcome categories. Zero private messages, usernames, or node text are stored.</string>
+    <string name="diag_device_info">Device &amp; Build Environment</string>
+    <string name="diag_android_version">Android Version</string>
+    <string name="diag_manufacturer">Device Manufacturer</string>
+    <string name="diag_app_version">App Version</string>
+    <string name="diag_min_target_sdk">SDK Support</string>
+    <string name="diag_service_health">Service &amp; Package Status</string>
+    <string name="diag_events_processed">Events Processed (Session)</string>
+    <string name="diag_tiktok_engine">TikTok Engine State</string>
+    <string name="diag_instagram_engine">Instagram Engine State</string>
+    <string name="diag_current_state">Current State</string>
+    <string name="diag_last_category">Last Page Category</string>
+    <string name="diag_redirect_outcome">Redirect Outcome</string>
+    <string name="diag_recovery_outcome">Recovery Outcome</string>
+    <string name="diag_last_error">Last Error Category</string>
+    <string name="diag_timeline_title">Sanitized State Timeline</string>
+    <string name="diag_timeline_empty">No state transitions recorded in this session yet.</string>
+    <string name="diag_clear_timeline">Reset Session Telemetry</string>
+
+    <!-- About Screen -->
+    <string name="about_title">About &amp; Technical Notes</string>
+    <string name="about_summary">TikTok Inbox Guard combines two independent local-first restriction engines inside one native Kotlin &amp; Jetpack Compose APK.</string>
+    <string name="about_privacy_title">Strict Offline &amp; Privacy Guarantees</string>
+    <string name="about_privacy_body">• Operates 100% offline with zero internet permission.\n• No Firebase, cloud sync, analytics SDK, or AI API calls.\n• Temporary DM post/Reel tokens live only in volatile memory and expire on exit or app switch.\n• Never reads contacts, location, camera, microphone, or storage.</string>
+    <string name="about_limitations_title">Public API Technical Limitations</string>
+    <string name="about_limitations_body">• Soft exit uses GLOBAL_ACTION_HOME, not force-stop.\n• Swipe blocking reacts immediately to verified post-scroll / content transitions rather than pre-touch cancellation.\n• UI changes in future TikTok or Instagram updates may reduce classification confidence; uncertain screens fail safe to preserve normal messaging.</string>
+    <string name="about_compat_title">Compatibility Summary</string>
+    <string name="about_compat_body">• Minimum SDK: Android 7.0 (API 24)\n• Target/Compile SDK: Android 16 (API 36)\n• Supports Portrait, Landscape, Gesture &amp; 3-Button Navigation, Light/Dark M3 themes, and English/Indonesian UI labels.</string>
+</resources>

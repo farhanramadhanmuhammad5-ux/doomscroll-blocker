@@ -1,0 +1,6 @@
+{
+  "name": "TikTok Inbox Guard",
+  "description": "Native Android utility restricting TikTok discovery feeds and Instagram Reels while preserving Inbox, DMs, and friends' Stories.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
