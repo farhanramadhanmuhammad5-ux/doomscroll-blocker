@@ -40,6 +40,19 @@ Native Android application built with Kotlin, Jetpack Compose, Material 3, Prefe
 ```
 Debug APK output: `app/build/outputs/apk/debug/app-debug.apk`
 
+### Automatic GitHub Release (`release.apk`)
+This repository includes `.github/workflows/android-release.yml` to automatically run tests, Lint, and attach APKs to a GitHub Release:
+1. Create your upload keystore locally if you do not have one yet (alias `upload`):
+   ```bash
+   keytool -genkeypair -v -keystore my-upload-key.jks -keyalg RSA -keysize 2048 -validity 10000 -alias upload
+   base64 -w 0 my-upload-key.jks
+   ```
+2. In your GitHub repository, open **Settings → Secrets and variables → Actions** and add:
+   - `ANDROID_KEYSTORE_BASE64`: the base64 output of `my-upload-key.jks`
+   - `STORE_PASSWORD`: your keystore password
+   - `KEY_PASSWORD`: your `upload` key password
+3. Push a version tag (`git tag v1.0.0 && git push origin v1.0.0`) or run the **Build and Release Android APK** workflow manually with a `release_tag`. GitHub will automatically attach `release.apk` (and `app-debug.apk`) directly to your **GitHub Releases** page.
+
 ### Installing & Configuring on Android
 1. Download `app-debug.apk` to your Android device (Android 7.0 / API 24 or higher).
 2. Open the APK file and allow installation from your installer source if prompted.
