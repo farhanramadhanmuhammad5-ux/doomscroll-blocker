@@ -12,6 +12,7 @@ import com.tiktokinboxguard.app.domain.PackageConstants
 
 data class SystemEnvironmentStatus(
     val tikTokInstalled: Boolean,
+    val detectedTikTokPackage: String? = null,
     val instagramInstalled: Boolean,
     val accessibilityEnabledInSettings: Boolean,
     val accessibilityServiceBound: Boolean
@@ -21,8 +22,10 @@ class PackageStatusChecker(
     private val context: Context
 ) {
     fun getEnvironmentStatus(isServiceBound: Boolean): SystemEnvironmentStatus {
+        val detectedTikTok = PackageConstants.TIKTOK_PACKAGES.firstOrNull { isPackageInstalled(it) }
         return SystemEnvironmentStatus(
-            tikTokInstalled = isPackageInstalled(PackageConstants.TIKTOK_PACKAGE),
+            tikTokInstalled = detectedTikTok != null,
+            detectedTikTokPackage = detectedTikTok,
             instagramInstalled = isPackageInstalled(PackageConstants.INSTAGRAM_PACKAGE),
             accessibilityEnabledInSettings = isAccessibilityServiceEnabled(),
             accessibilityServiceBound = isServiceBound

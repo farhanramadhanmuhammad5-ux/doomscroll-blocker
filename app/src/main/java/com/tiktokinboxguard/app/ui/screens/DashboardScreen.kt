@@ -277,7 +277,7 @@ private fun TikTokDashboardCard(
 
     SectionCard(
         title = stringResource(R.string.tiktok_card_title),
-        subtitle = stringResource(R.string.tiktok_card_package),
+        subtitle = env.detectedTikTokPackage ?: stringResource(R.string.tiktok_card_package),
         icon = Icons.Outlined.Forum,
         headerAction = {
             Switch(

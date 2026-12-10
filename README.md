@@ -2,7 +2,7 @@
 
 Native Android application built with Kotlin, Jetpack Compose, Material 3, Preferences DataStore, and a unified `AccessibilityService` combining two isolated local-first protection engines:
 
-1. **Engine A — TikTok Protection (`com.zhiliaoapp.musically`)**: Auto-redirects new sessions toward Inbox when the Inbox navigation element is positively verified, blocks For You, Following, Explore, and Search via soft exit (`GLOBAL_ACTION_HOME`), permits one DM-shared post per verified session (blocking vertical navigation to subsequent posts), and preserves Friends' Stories while blocking navigation to linked original posts.
+1. **Engine A — TikTok Protection (`com.zhiliaoapp.musically` / `com.ss.android.ugc.trill`)**: Auto-redirects new sessions toward Inbox when the Inbox navigation element is positively verified, blocks For You, Following, Explore, and Search via soft exit (`GLOBAL_ACTION_HOME`), permits one DM-shared post per verified session (blocking vertical navigation to subsequent posts), and preserves Friends' Stories while blocking navigation to linked original posts.
 2. **Engine B — Instagram Protection (`com.instagram.android`)**: Blocks Reels discovery surfaces (Reels tab, Reels viewers from Explore/Search, Reels recommendations/Blends, Reels Friends surfaces) while keeping Home Feed, Following Feed, Stories, DMs, Group Chats, Notes, Profiles, Photos, Carousels, and standard non-Reel videos usable. Permits one DM-shared Reel per verified conversation origin and triggers recovery (`GLOBAL_ACTION_BACK` or soft exit) on vertical swipe to another Reel.
 
 ---
@@ -11,7 +11,7 @@ Native Android application built with Kotlin, Jetpack Compose, Material 3, Prefe
 
 - **Presentation Layer (`ui/`)**: Material 3 Jetpack Compose UI (`DashboardScreen`, `SettingsScreen`, `PermissionsScreen`, `DiagnosticsScreen`, `AboutScreen`), adaptive `NavigationBar` / `NavigationRail`, System/Light/Dark themes, and English + Bahasa Indonesia (`values` / `values-in`) localization.
 - **Domain Layer (`domain/`)**:
-  - `AccessibilityEventRouter`: Strict package-name routing (`com.zhiliaoapp.musically` -> TikTok engine only; `com.instagram.android` -> Instagram engine only; all other apps ignored).
+  - `AccessibilityEventRouter`: Strict package-name routing (`com.zhiliaoapp.musically` and `com.ss.android.ugc.trill` -> TikTok engine only; `com.instagram.android` -> Instagram engine only; all other apps ignored).
   - `SessionStateManager`: Volatile in-memory single-post and single-Reel tokens—never persisted to disk and never shared across engines.
   - `NavigationController` & `RestrictionCoordinator`: Debounced action gating and sanitized telemetry updates.
 - **TikTok Module (`tiktok/`)**: `TikTokPageClassifier`, `TikTokInboxRedirectManager`, `TikTokDMAccessManager`, `TikTokStoryAccessManager`, `TikTokRestrictionManager`, `TikTokPolicyEngine`, `TikTokState` (14 states).
@@ -25,7 +25,7 @@ Native Android application built with Kotlin, Jetpack Compose, Material 3, Prefe
 
 - **100% Offline**: No `INTERNET` permission, no Firebase, no cloud backend, no analytics SDK, and no AI API calls.
 - **Zero Message Collection**: Private DM messages, usernames, passwords, OTPs, and media are never stored or logged.
-- **Scoped Visibility**: `<queries>` in `AndroidManifest.xml` and `android:packageNames` in `accessibility_service_config.xml` are restricted exclusively to `com.zhiliaoapp.musically` and `com.instagram.android`.
+- **Scoped Visibility**: `<queries>` in `AndroidManifest.xml` and `android:packageNames` in `accessibility_service_config.xml` are restricted exclusively to `com.zhiliaoapp.musically`, `com.ss.android.ugc.trill`, and `com.instagram.android`.
 - **Transparent Accessibility**: `android:isAccessibilityTool` is NOT set to `true`; the user manually enables and can disable the service at any time.
 
 ---

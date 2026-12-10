@@ -12,8 +12,7 @@ class AccessibilityEventProcessor(
     private var lastPackageSeen: String? = null
 
     fun shouldProcessPackage(packageName: String?): Boolean {
-        return packageName == PackageConstants.TIKTOK_PACKAGE ||
-            packageName == PackageConstants.INSTAGRAM_PACKAGE
+        return packageName in PackageConstants.SUPPORTED_PACKAGES
     }
 
     fun shouldDebounce(

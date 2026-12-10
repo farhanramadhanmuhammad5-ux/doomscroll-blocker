@@ -88,10 +88,10 @@ class SessionStateManager(
     }
 
     fun onPackageFocused(packageName: String) {
-        if (packageName != PackageConstants.TIKTOK_PACKAGE) {
+        if (!PackageConstants.isTikTokPackage(packageName)) {
             invalidateTikTokPostToken()
         }
-        if (packageName != PackageConstants.INSTAGRAM_PACKAGE) {
+        if (!PackageConstants.isInstagramPackage(packageName)) {
             invalidateInstagramReelToken()
         }
     }

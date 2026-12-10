@@ -63,7 +63,7 @@ class TikTokPolicyEngine(
         preferences: TikTokPreferences,
         isNewSession: Boolean
     ): TikTokPolicyResult {
-        require(snapshot.packageName == PackageConstants.TIKTOK_PACKAGE) {
+        require(PackageConstants.isTikTokPackage(snapshot.packageName)) {
             "TikTokPolicyEngine cannot process package: ${snapshot.packageName}"
         }
 

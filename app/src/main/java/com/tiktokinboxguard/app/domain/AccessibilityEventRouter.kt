@@ -32,19 +32,25 @@ class AccessibilityEventRouter(
     ): RoutedPolicyOutcome {
         val pkg = snapshot.packageName
 
-        val switchedPackage = lastForegroundPackage != null && lastForegroundPackage != pkg
+        val switchedPackage = lastForegroundPackage != null &&
+            !(PackageConstants.isTikTokPackage(lastForegroundPackage) && PackageConstants.isTikTokPackage(pkg)) &&
+            lastForegroundPackage != pkg
         if (switchedPackage) {
-            if (lastForegroundPackage == PackageConstants.TIKTOK_PACKAGE) {
+            if (PackageConstants.isTikTokPackage(lastForegroundPackage)) {
                 tikTokPolicyEngine.onSessionLeft()
-            } else if (lastForegroundPackage == PackageConstants.INSTAGRAM_PACKAGE) {
+            } else if (PackageConstants.isInstagramPackage(lastForegroundPackage)) {
                 instagramPolicyEngine.onSessionLeft()
             }
             sessionStateManager.onPackageFocused(pkg)
         }
 
-        val isNewTargetSession = lastForegroundPackage != pkg
+        val isNewTargetSession = if (PackageConstants.isTikTokPackage(pkg)) {
+            !PackageConstants.isTikTokPackage(lastForegroundPackage)
+        } else {
+            lastForegroundPackage != pkg
+        }
 
-        if (pkg == PackageConstants.TIKTOK_PACKAGE) {
+        if (PackageConstants.isTikTokPackage(pkg)) {
             lastForegroundPackage = pkg
             return try {
                 val result = tikTokPolicyEngine.processEvent(

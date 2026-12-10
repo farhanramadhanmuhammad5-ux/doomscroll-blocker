@@ -68,12 +68,19 @@ class AccessibilityNodeInspector {
         val nodeMap = mutableMapOf<Int, AccessibilityNodeInfo>()
         val fingerprintBuilder = StringBuilder()
 
-        val queue = ArrayDeque<Pair<AccessibilityNodeInfo, Int>>()
-        queue.add(rootNode to 0)
+        data class QueueEntry(
+            val node: AccessibilityNodeInfo,
+            val depth: Int,
+            val clickableAncestorId: Int?,
+            val selectedAncestor: Boolean
+        )
+
+        val queue = ArrayDeque<QueueEntry>()
+        queue.add(QueueEntry(rootNode, 0, null, false))
 
         var nextId = 0
         while (queue.isNotEmpty() && collectedNodes.size < MAX_INSPECTED_NODES) {
-            val (node, depth) = queue.removeFirst()
+            val (node, depth, clickableAncestorId, selectedAncestor) = queue.removeFirst()
             if (depth > MAX_TREE_DEPTH) continue
 
             val rect = Rect().also { node.getBoundsInScreen(it) }
@@ -112,7 +119,9 @@ class AccessibilityNodeInspector {
                 isScrollable = node.isScrollable,
                 isEditable = node.isEditable,
                 bounds = normBounds,
-                depth = depth
+                depth = depth,
+                clickableAncestorId = clickableAncestorId,
+                selectedAncestor = selectedAncestor
             )
             collectedNodes.add(uiSnapshot)
 
@@ -129,10 +138,19 @@ class AccessibilityNodeInspector {
                     .append((normBounds.top * 10).toInt()).append(';')
             }
 
+            val nextClickableAncestor = if (node.isClickable) currentId else clickableAncestorId
+            val nextSelectedAncestor = selectedAncestor || node.isSelected
             val childCount = node.childCount.coerceAtMost(MAX_CHILDREN_PER_NODE)
             for (i in 0 until childCount) {
                 val child = node.getChild(i) ?: continue
-                queue.add(child to (depth + 1))
+                queue.add(
+                    QueueEntry(
+                        node = child,
+                        depth = depth + 1,
+                        clickableAncestorId = nextClickableAncestor,
+                        selectedAncestor = nextSelectedAncestor
+                    )
+                )
             }
         }
 
@@ -187,9 +205,9 @@ class AccessibilityNodeInspector {
     }
 
     companion object {
-        private const val MAX_INSPECTED_NODES = 120
-        private const val MAX_TREE_DEPTH = 16
-        private const val MAX_CHILDREN_PER_NODE = 24
+        private const val MAX_INSPECTED_NODES = 300
+        private const val MAX_TREE_DEPTH = 22
+        private const val MAX_CHILDREN_PER_NODE = 32
         private const val MAX_CHROME_LABEL_LENGTH = 42
     }
 }

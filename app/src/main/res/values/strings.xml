@@ -1,7 +1,7 @@
 <resources>
     <string name="app_name">TikTok Inbox Guard</string>
     <string name="accessibility_service_label">TikTok Inbox Guard Service</string>
-    <string name="accessibility_service_description">Monitors active screens in TikTok (com.zhiliaoapp.musically) and Instagram (com.instagram.android) locally on-device to restrict discovery feeds and Reels while preserving Inbox, Direct Messages, and friends\' Stories. Private message content is never stored or transmitted.</string>
+    <string name="accessibility_service_description">Monitors active screens in TikTok (com.zhiliaoapp.musically / com.ss.android.ugc.trill) and Instagram (com.instagram.android) locally on-device to restrict discovery feeds and Reels while preserving Inbox, Direct Messages, and friends\' Stories. Private message content is never stored or transmitted.</string>
 
     <!-- Navigation -->
     <string name="nav_dashboard">Dashboard</string>
@@ -35,7 +35,7 @@
     <!-- Dashboard Cards -->
     <string name="dashboard_hero_subtitle">Two isolated local protection engines running under one unified service.</string>
     <string name="tiktok_card_title">TikTok Protection</string>
-    <string name="tiktok_card_package">com.zhiliaoapp.musically</string>
+    <string name="tiktok_card_package">com.zhiliaoapp.musically / com.ss.android.ugc.trill</string>
     <string name="instagram_card_title">Instagram Protection</string>
     <string name="instagram_card_package">com.instagram.android</string>
 
@@ -114,7 +114,7 @@
     <string name="perm_1_title">1. Why AccessibilityService is Needed</string>
     <string name="perm_1_body">Public Android APIs do not allow one app to modify or filter screens inside another app. AccessibilityService lets this app read structural UI cues and trigger standard Back or Home actions.</string>
     <string name="perm_2_title">2. Two Monitored Applications Only</string>
-    <string name="perm_2_body">The service is strictly scoped to TikTok (com.zhiliaoapp.musically) and Instagram (com.instagram.android). Unrelated apps are completely ignored.</string>
+    <string name="perm_2_body">The service is strictly scoped to TikTok (com.zhiliaoapp.musically / com.ss.android.ugc.trill) and Instagram (com.instagram.android). Unrelated apps are completely ignored.</string>
     <string name="perm_3_title">3. Temporary UI Inspection</string>
     <string name="perm_3_body">Only navigation labels, view IDs, selection states, and scroll cues are inspected in memory to identify the current screen. Private DM text, usernames, passwords, OTPs, and media are never collected or saved.</string>
     <string name="perm_4_title">4. Actions Performed</string>

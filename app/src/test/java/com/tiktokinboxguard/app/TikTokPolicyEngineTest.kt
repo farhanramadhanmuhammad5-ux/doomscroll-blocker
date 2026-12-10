@@ -201,4 +201,102 @@ class TikTokPolicyEngineTest {
         assertEquals(TikTokState.STORY_VIEWER, backInStory.currentState)
         assertEquals(OperationOutcome.SUCCESS, backInStory.recoveryOutcome)
     }
+
+    @Test
+    fun `com_ss_android_ugc_trill with obfuscated IDs and child label inside clickable container redirects to Kotak Masuk without premature soft exit`() {
+        val (engine, _) = createEngine()
+        val prefs = TikTokPreferences()
+
+        val obfuscatedForYouNodes = listOf(
+            UiNodeSnapshot(
+                nodeId = 1,
+                viewIdResourceName = "com.ss.android.ugc.trill:id/a1b",
+                className = "androidx.viewpager2.widget.ViewPager2",
+                isScrollable = true,
+                bounds = com.tiktokinboxguard.app.accessibility.NormalizedBounds(0f, 0f, 1f, 0.90f)
+            ),
+            UiNodeSnapshot(
+                nodeId = 2,
+                viewIdResourceName = "com.ss.android.ugc.trill:id/x9z",
+                label = "Untuk Anda",
+                isSelected = true,
+                bounds = com.tiktokinboxguard.app.accessibility.NormalizedBounds(0.25f, 0.04f, 0.50f, 0.11f)
+            ),
+            UiNodeSnapshot(
+                nodeId = 3,
+                viewIdResourceName = "com.ss.android.ugc.trill:id/m2n",
+                isClickable = true,
+                bounds = com.tiktokinboxguard.app.accessibility.NormalizedBounds(0.60f, 0.90f, 0.80f, 0.99f)
+            ),
+            UiNodeSnapshot(
+                nodeId = 4,
+                viewIdResourceName = "com.ss.android.ugc.trill:id/m2o",
+                label = "Kotak Masuk",
+                isClickable = false,
+                clickableAncestorId = 3,
+                bounds = com.tiktokinboxguard.app.accessibility.NormalizedBounds(0.60f, 0.92f, 0.80f, 0.98f)
+            )
+        )
+
+        val launch = engine.processEvent(
+            snapshot = com.tiktokinboxguard.app.accessibility.AccessibilityEventSnapshot(
+                packageName = com.tiktokinboxguard.app.domain.PackageConstants.TIKTOK_ASIA_PACKAGE,
+                eventType = AccessibilityEventType.WINDOW_STATE_CHANGED,
+                timestampMs = 1_000L,
+                nodes = obfuscatedForYouNodes,
+                contentFingerprint = "trill_fyp"
+            ),
+            preferences = prefs,
+            isNewSession = true
+        )
+        assertTrue(launch.action is ActionCommand.ClickNode)
+        assertEquals(3, (launch.action as ActionCommand.ClickNode).nodeId)
+
+        // Intermediate transition frame 200ms later must wait (ActionCommand.None), NOT soft-exit!
+        val midTransition = engine.processEvent(
+            snapshot = com.tiktokinboxguard.app.accessibility.AccessibilityEventSnapshot(
+                packageName = com.tiktokinboxguard.app.domain.PackageConstants.TIKTOK_ASIA_PACKAGE,
+                eventType = AccessibilityEventType.WINDOW_CONTENT_CHANGED,
+                timestampMs = 1_200L,
+                nodes = obfuscatedForYouNodes,
+                contentFingerprint = "trill_fyp"
+            ),
+            preferences = prefs,
+            isNewSession = false
+        )
+        assertEquals(ActionCommand.None, midTransition.action)
+        assertEquals(OperationOutcome.PENDING, midTransition.redirectOutcome)
+
+        // Inbox finishes loading with selectedAncestor=true on child TextView
+        val inboxNodes = listOf(
+            UiNodeSnapshot(
+                nodeId = 3,
+                viewIdResourceName = "com.ss.android.ugc.trill:id/m2n",
+                isClickable = true,
+                isSelected = true,
+                bounds = com.tiktokinboxguard.app.accessibility.NormalizedBounds(0.60f, 0.90f, 0.80f, 0.99f)
+            ),
+            UiNodeSnapshot(
+                nodeId = 4,
+                viewIdResourceName = "com.ss.android.ugc.trill:id/m2o",
+                label = "Kotak Masuk",
+                clickableAncestorId = 3,
+                selectedAncestor = true,
+                bounds = com.tiktokinboxguard.app.accessibility.NormalizedBounds(0.60f, 0.92f, 0.80f, 0.98f)
+            )
+        )
+        val inboxVerified = engine.processEvent(
+            snapshot = com.tiktokinboxguard.app.accessibility.AccessibilityEventSnapshot(
+                packageName = com.tiktokinboxguard.app.domain.PackageConstants.TIKTOK_ASIA_PACKAGE,
+                eventType = AccessibilityEventType.WINDOW_STATE_CHANGED,
+                timestampMs = 1_500L,
+                nodes = inboxNodes,
+                contentFingerprint = "trill_inbox"
+            ),
+            preferences = prefs,
+            isNewSession = false
+        )
+        assertEquals(TikTokState.INBOX, inboxVerified.currentState)
+        assertEquals(OperationOutcome.SUCCESS, inboxVerified.redirectOutcome)
+    }
 }

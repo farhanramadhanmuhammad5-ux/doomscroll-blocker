@@ -46,7 +46,7 @@ class RestrictionCoordinator(
                 r.action
             }
             is RoutedPolicyOutcome.EngineFailure -> {
-                if (routed.packageName == PackageConstants.TIKTOK_PACKAGE) {
+                if (PackageConstants.isTikTokPackage(routed.packageName)) {
                     diagnosticsRepository.recordTikTokUpdate(
                         state = com.tiktokinboxguard.app.tiktok.TikTokState.UNKNOWN,
                         pageCategory = "ENGINE_ERROR",

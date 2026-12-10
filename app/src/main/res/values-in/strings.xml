@@ -1,7 +1,7 @@
 <resources>
     <string name="app_name">TikTok Inbox Guard</string>
     <string name="accessibility_service_label">Layanan TikTok Inbox Guard</string>
-    <string name="accessibility_service_description">Memantau layar aktif di TikTok (com.zhiliaoapp.musically) dan Instagram (com.instagram.android) secara lokal di perangkat untuk membatasi feed penemuan dan Reels sambil menjaga Kotak Masuk, DM, dan Story teman. Isi pesan pribadi tidak pernah disimpan atau dikirim.</string>
+    <string name="accessibility_service_description">Memantau layar aktif di TikTok (com.zhiliaoapp.musically / com.ss.android.ugc.trill) dan Instagram (com.instagram.android) secara lokal di perangkat untuk membatasi feed penemuan dan Reels sambil menjaga Kotak Masuk, DM, dan Story teman. Isi pesan pribadi tidak pernah disimpan atau dikirim.</string>
 
     <!-- Navigation -->
     <string name="nav_dashboard">Dasbor</string>
@@ -35,7 +35,7 @@
     <!-- Dashboard Cards -->
     <string name="dashboard_hero_subtitle">Dua mesin perlindungan lokal yang terisolasi dalam satu layanan terpadu.</string>
     <string name="tiktok_card_title">Perlindungan TikTok</string>
-    <string name="tiktok_card_package">com.zhiliaoapp.musically</string>
+    <string name="tiktok_card_package">com.zhiliaoapp.musically / com.ss.android.ugc.trill</string>
     <string name="instagram_card_title">Perlindungan Instagram</string>
     <string name="instagram_card_package">com.instagram.android</string>
 
@@ -114,7 +114,7 @@
     <string name="perm_1_title">1. Mengapa AccessibilityService Diperlukan</string>
     <string name="perm_1_body">API publik Android tidak mengizinkan satu aplikasi memodifikasi layar aplikasi lain. AccessibilityService memungkinkan pembacaan sinyal struktur UI dan memicu aksi Kembali atau Beranda standar.</string>
     <string name="perm_2_title">2. Hanya Memantau Dua Aplikasi</string>
-    <string name="perm_2_body">Layanan ini dibatasi secara ketat hanya untuk TikTok (com.zhiliaoapp.musically) dan Instagram (com.instagram.android). Aplikasi lain diabaikan sepenuhnya.</string>
+    <string name="perm_2_body">Layanan ini dibatasi secara ketat hanya untuk TikTok (com.zhiliaoapp.musically / com.ss.android.ugc.trill) dan Instagram (com.instagram.android). Aplikasi lain diabaikan sepenuhnya.</string>
     <string name="perm_3_title">3. Pemeriksaan UI Sementara</string>
     <string name="perm_3_body">Hanya label navigasi, ID tampilan, status terpilih, dan sinyal gulir yang diperiksa di memori untuk mengenali layar aktif. Isi DM, nama pengguna, kata sandi, OTP, dan media tidak pernah dikumpulkan.</string>
     <string name="perm_4_title">4. Tindakan yang Dilakukan</string>

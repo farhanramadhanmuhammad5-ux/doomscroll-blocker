@@ -6,5 +6,5 @@
     android:canRetrieveWindowContent="true"
     android:description="@string/accessibility_service_description"
     android:notificationTimeout="80"
-    android:packageNames="com.zhiliaoapp.musically,com.instagram.android"
+    android:packageNames="com.zhiliaoapp.musically,com.ss.android.ugc.trill,com.instagram.android"
     android:settingsActivity="com.tiktokinboxguard.app.MainActivity" />

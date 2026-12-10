@@ -53,6 +53,7 @@ class TikTokPageClassifier {
             it.inBottomNavZone && (
                 it.combinedLowerText.containsAny(INBOX_LABELS) ||
                     it.combinedLowerText.containsAny(HOME_TAB_LABELS) ||
+                    it.combinedLowerText.containsAny(PROFILE_TAB_LABELS) ||
                     it.viewIdResourceName.containsAny(BOTTOM_TAB_ID_HINTS)
                 )
         }
@@ -60,7 +61,7 @@ class TikTokPageClassifier {
             it.isEditable && (
                 it.combinedLowerText.containsAny(DM_INPUT_HINTS) ||
                     it.viewIdResourceName.containsAny(DM_INPUT_IDS) ||
-                    (it.bounds != null && it.bounds.top >= 0.78f)
+                    (it.bounds != null && it.bounds.top >= 0.72f)
                 )
         }
         val hasEditableSearchInput = nodes.any {
@@ -80,7 +81,7 @@ class TikTokPageClassifier {
             addScore(TikTokState.DM_CONVERSATION, 0.25f, "DM_ACTION_HINTS")
         }
 
-        // 2. Story Viewer signals
+        // 2. Story Viewer signals (only when bottom nav is NOT visible)
         val hasStoryProgress = nodes.any { it.viewIdResourceName.containsAny(STORY_PROGRESS_IDS) }
         val hasStoryLabel = nodes.any {
             it.combinedLowerText.containsAny(STORY_LABELS) ||
@@ -90,7 +91,7 @@ class TikTokPageClassifier {
             it.combinedLowerText.containsAny(ORIGINAL_POST_LINK_LABELS) ||
                 it.viewIdResourceName.containsAny(ORIGINAL_POST_LINK_IDS)
         }
-        if (hasStoryProgress) {
+        if (hasStoryProgress && !hasBottomNav) {
             addScore(TikTokState.STORY_VIEWER, 0.55f, "STORY_PROGRESS_BAR")
         }
         if (hasStoryLabel && !hasBottomNav) {
@@ -110,15 +111,20 @@ class TikTokPageClassifier {
         }
 
         // 4. Inbox signals
-        val inboxTabSelected = verifiedInboxNode?.isSelected == true
+        val inboxTabSelected = verifiedInboxNode?.effectivelySelected == true ||
+            nodes.any {
+                it.inBottomNavZone &&
+                    it.effectivelySelected &&
+                    (it.combinedLowerText.containsAny(INBOX_LABELS) || it.viewIdResourceName.containsAny(INBOX_TAB_IDS))
+            }
         if (inboxTabSelected) {
-            addScore(TikTokState.INBOX, 0.65f, "INBOX_TAB_SELECTED")
+            addScore(TikTokState.INBOX, 0.70f, "INBOX_TAB_SELECTED")
         }
         val hasInboxHeader = nodes.any {
             it.inTopHeaderZone && it.combinedLowerText.containsAny(INBOX_HEADER_LABELS)
         }
         if (hasInboxHeader && hasBottomNav) {
-            addScore(TikTokState.INBOX, 0.45f, "INBOX_TOP_HEADER")
+            addScore(TikTokState.INBOX, 0.50f, "INBOX_TOP_HEADER")
         }
         if (nodes.any { it.viewIdResourceName.containsAny(INBOX_CONTAINER_IDS) }) {
             addScore(TikTokState.INBOX, 0.45f, "INBOX_CONTAINER_ID")
@@ -126,28 +132,38 @@ class TikTokPageClassifier {
 
         // 5. Explore / Discover signals (distinct from profile & inbox)
         val hasExploreSelected = nodes.any {
-            (it.isSelected || it.inTopHeaderZone || it.inBottomNavZone) &&
+            (it.effectivelySelected || it.inTopHeaderZone || it.inBottomNavZone) &&
                 (it.combinedLowerText.containsAny(EXPLORE_LABELS) || it.viewIdResourceName.containsAny(EXPLORE_IDS))
         }
         val hasExploreGrid = nodes.any { it.viewIdResourceName.containsAny(EXPLORE_GRID_IDS) }
-        if (hasExploreSelected && !hasInboxHeader && !hasEditableChatInput) {
+        if (hasExploreSelected && !hasInboxHeader && !hasEditableChatInput && !inboxTabSelected) {
             addScore(TikTokState.EXPLORE, 0.55f, "EXPLORE_TAB_OR_HEADER")
         }
         if (hasExploreGrid) {
             addScore(TikTokState.EXPLORE, 0.35f, "EXPLORE_GRID")
         }
 
-        // 6. Following vs For You signals
+        // 6. Following vs For You signals (works even with obfuscated resource IDs)
         val followingSelected = nodes.any {
-            it.inTopHeaderZone && it.isSelected && it.combinedLowerText.containsAny(FOLLOWING_LABELS)
+            it.inTopHeaderZone && it.effectivelySelected && it.combinedLowerText.containsAny(FOLLOWING_LABELS)
         }
         val forYouSelected = nodes.any {
-            it.inTopHeaderZone && it.isSelected && it.combinedLowerText.containsAny(FOR_YOU_LABELS)
+            it.inTopHeaderZone && it.effectivelySelected && it.combinedLowerText.containsAny(FOR_YOU_LABELS)
         }
-        val hasFeedPager = nodes.any {
-            it.viewIdResourceName.containsAny(VIDEO_PAGER_IDS) ||
-                it.viewIdResourceName.containsAny(VIDEO_ACTION_IDS)
+        val hasFullScreenPager = nodes.any {
+            it.isScrollable && (
+                it.className.contains("ViewPager", ignoreCase = true) ||
+                    (it.bounds != null && it.bounds.height >= 0.65f && it.bounds.width >= 0.75f)
+                )
         }
+        val hasVideoActionControls = nodes.any {
+            it.viewIdResourceName.containsAny(VIDEO_ACTION_IDS) ||
+                (!it.inBottomNavZone && !it.inTopHeaderZone && it.combinedLowerText.containsAny(VIDEO_ACTION_LABELS))
+        }
+        val hasFeedPager = nodes.any { it.viewIdResourceName.containsAny(VIDEO_PAGER_IDS) } ||
+            hasFullScreenPager ||
+            hasVideoActionControls
+
         val hasTopFeedTabs = nodes.any {
             it.inTopHeaderZone && it.combinedLowerText.containsAny(FOR_YOU_LABELS)
         } && nodes.any {
@@ -155,16 +171,16 @@ class TikTokPageClassifier {
         }
 
         if (followingSelected) {
-            addScore(TikTokState.FOLLOWING, 0.70f, "FOLLOWING_TAB_SELECTED")
+            addScore(TikTokState.FOLLOWING, 0.75f, "FOLLOWING_TAB_SELECTED")
         }
         if (forYouSelected) {
-            addScore(TikTokState.FOR_YOU, 0.70f, "FOR_YOU_TAB_SELECTED")
+            addScore(TikTokState.FOR_YOU, 0.75f, "FOR_YOU_TAB_SELECTED")
         }
-        if (hasFeedPager && hasTopFeedTabs && !followingSelected && !forYouSelected) {
-            addScore(TikTokState.FOR_YOU, 0.45f, "FEED_PAGER_WITH_TOP_TABS")
+        if (hasFeedPager && hasTopFeedTabs && !followingSelected && !forYouSelected && !inboxTabSelected && !hasInboxHeader) {
+            addScore(TikTokState.FOR_YOU, 0.50f, "FEED_PAGER_WITH_TOP_TABS")
         }
-        if (hasFeedPager && hasBottomNav && !inboxTabSelected && !hasExploreSelected && !followingSelected) {
-            addScore(TikTokState.FOR_YOU, 0.30f, "FEED_PAGER_WITH_BOTTOM_NAV")
+        if (hasFeedPager && hasBottomNav && !inboxTabSelected && !hasInboxHeader && !hasExploreSelected && !followingSelected) {
+            addScore(TikTokState.FOR_YOU, 0.35f, "FEED_PAGER_WITH_BOTTOM_NAV")
         }
 
         // 7. Standalone single post viewer (from DM or Story original post)
@@ -199,7 +215,7 @@ class TikTokPageClassifier {
         return TikTokClassification(
             detectedState = resolvedState,
             confidence = confidence,
-            verifiedInboxNodeId = verifiedInboxNode?.nodeId,
+            verifiedInboxNodeId = verifiedInboxNode?.effectiveClickableId,
             isCommentOrCaptionSheetOpen = isCommentSheetOpen,
             isPostViewerSurface = hasFeedPager || isStandalonePostViewer,
             hasOriginalPostLinkCue = hasOriginalPostLink,
@@ -210,7 +226,7 @@ class TikTokPageClassifier {
 
     private fun findVerifiedInboxNavNode(nodes: List<UiNodeSnapshot>): UiNodeSnapshot? {
         return nodes.firstOrNull { node ->
-            node.isClickable &&
+            node.effectiveClickableId != null &&
                 node.inBottomNavZone &&
                 (
                     node.combinedLowerText.containsAny(INBOX_LABELS) ||
@@ -262,6 +278,7 @@ class TikTokPageClassifier {
         private val INBOX_LABELS = listOf("inbox", "kotak masuk")
         private val INBOX_HEADER_LABELS = listOf("inbox", "kotak masuk", "activity", "aktivitas", "messages", "pesan")
         private val HOME_TAB_LABELS = listOf("home", "beranda")
+        private val PROFILE_TAB_LABELS = listOf("profile", "profil")
         private val FOR_YOU_LABELS = listOf("for you", "untuk anda")
         private val FOLLOWING_LABELS = listOf("following", "mengikuti")
         private val EXPLORE_LABELS = listOf("explore", "jelajahi", "discover", "temukan")
@@ -272,6 +289,7 @@ class TikTokPageClassifier {
         private val STORY_LABELS = listOf("your story", "cerita anda", "add to story", "reply to", "balas cerita")
         private val ORIGINAL_POST_LINK_LABELS = listOf("original post", "postingan asli", "watch full video", "tonton video lengkap", "view original")
         private val COMMENT_HEADER_LABELS = listOf("comments", "komentar", "add comment", "tambahkan komentar")
+        private val VIDEO_ACTION_LABELS = listOf("like video", "suka video", "comment", "komentar", "share", "bagikan", "add to favorites", "tambahkan ke favorit")
 
         private val INBOX_TAB_IDS = listOf("tab_inbox", "inbox_tab", "bottom_tab_inbox", "nav_inbox")
         private val INBOX_CONTAINER_IDS = listOf("inbox_list", "notification_list", "im_inbox")

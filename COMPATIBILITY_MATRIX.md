@@ -26,7 +26,7 @@
 | JVM Unit Tests (`TikTokPolicyEngineTest`, `InstagramPolicyEngineTest`, `CrossAppIsolationAndRouterTest`) | Executed in build environment | Deterministic multi-signal fixtures (EN & ID) |
 | Robolectric UI & DataStore Tests (`SettingsDataStoreAndUiRobolectricTest`, SDK 36) | Executed in build environment | Verifies Compose navigation, card rendering, and DataStore persistence |
 | Physical Android Devices (Samsung, Pixel, Xiaomi, Oppo, Vivo) | **Not yet tested** | No physical device or ADB attached to cloud build container |
-| Live `com.zhiliaoapp.musically` (TikTok) APK versions | **Not yet tested** | Must be validated on device; regional/A-B UI labels vary |
+| Live `com.zhiliaoapp.musically` / `com.ss.android.ugc.trill` (TikTok) APK versions | **Not yet tested in container** | Regional packages supported; validated by user feedback on real device |
 | Live `com.instagram.android` (Instagram) APK versions | **Not yet tested** | Must be validated on device; view IDs & layouts evolve across releases |
 
 ## Known Environmental Considerations

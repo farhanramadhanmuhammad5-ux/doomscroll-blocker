@@ -29,8 +29,16 @@ data class UiNodeSnapshot(
     val isScrollable: Boolean = false,
     val isEditable: Boolean = false,
     val bounds: NormalizedBounds? = null,
-    val depth: Int = 0
+    val depth: Int = 0,
+    val clickableAncestorId: Int? = null,
+    val selectedAncestor: Boolean = false
 ) {
+    val effectiveClickableId: Int?
+        get() = if (isClickable) nodeId else clickableAncestorId
+
+    val effectivelySelected: Boolean
+        get() = isSelected || selectedAncestor
+
     val combinedLowerText: String
         get() = buildString {
             if (label.isNotBlank()) append(label.lowercase())

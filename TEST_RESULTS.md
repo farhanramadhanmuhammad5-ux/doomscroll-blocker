@@ -2,21 +2,22 @@
 
 ## Build & Verification Summary
 
-- **Gradle Test (`./gradlew :app:testDebugUnitTest`)**: **PASSED** — 19 tests run, 19 passed, 0 failed, 0 skipped.
+- **Gradle Test (`./gradlew :app:testDebugUnitTest`)**: **PASSED** — 20 tests run, 20 passed, 0 failed, 0 skipped.
 - **Android Lint (`./gradlew :app:lintDebug`)**: **PASSED** (report generated at `app/build/reports/lint-results-debug.html`).
 - **Debug APK Build (`./gradlew :app:assembleDebug`)**: **PASSED** — `app/build/outputs/apk/debug/app-debug.apk` generated and verified (18 MB).
 
 ---
 
-## 1. Unit-Tested Functionality (Deterministic JVM Suites — 17 Tests Passed)
+## 1. Unit-Tested Functionality (Deterministic JVM Suites — 18 Tests Passed)
 
-### `TikTokPolicyEngineTest` (6/6 passed)
+### `TikTokPolicyEngineTest` (7/7 passed)
 - Verified automatic launch redirect from For You -> clicks verified Inbox tab node -> verifies `INBOX` destination (`OperationOutcome.SUCCESS`).
 - Verified Bahasa Indonesia UI classification (`Untuk Anda` / `Kotak Masuk` / `Mengikuti` / `Jelajahi` / `Cari`).
 - Verified unverified Inbox node does NOT click arbitrary controls, reports `UNVERIFIED` / `INBOX_TARGET_NOT_FOUND`, and triggers soft exit (`GLOBAL_ACTION_HOME`).
 - Verified Following, Explore, and Search restriction after Inbox verification.
 - Verified DM single-post exception: allows one post opened from `DM_CONVERSATION`, permits comment sheet scrolling, invalidates token and triggers `GLOBAL_ACTION_BACK` recovery on vertical swipe to next post, and issues a brand-new independent token upon returning to DM and opening another post.
 - Verified Friends' Stories remain allowed while navigating from Story to linked original post triggers `GLOBAL_ACTION_BACK` recovery to Story.
+- Verified Indonesia/Southeast Asia regional TikTok package (`com.ss.android.ugc.trill`) with obfuscated view IDs and clickable parent container holding child `Kotak Masuk` label waits gracefully during `PENDING` Inbox redirect instead of prematurely triggering soft exit, and succeeds upon Inbox navigation completion.
 
 ### `InstagramPolicyEngineTest` (4/4 passed)
 - Verified normal Instagram surfaces remain usable (`INSTAGRAM_HOME_FEED`, `INSTAGRAM_FOLLOWING_FEED`, `INSTAGRAM_STORY_VIEWER`, `INSTAGRAM_EXPLORE`, `INSTAGRAM_SEARCH`, `INSTAGRAM_PROFILE`, `INSTAGRAM_CAROUSEL`, `INSTAGRAM_STANDARD_POST`, `INSTAGRAM_DM_INBOX`, `INSTAGRAM_DM_CONVERSATION`) without false blocking.
@@ -48,7 +49,7 @@
 ## 3. Not-Yet-Tested Functionality (Requires Physical Device or Live Emulator with Target APKs)
 
 Because this cloud build environment has no attached Android Emulator or ADB daemon, the following remain **not yet tested** on live third-party APKs and must be verified on a physical Android device after installing `app-debug.apk`:
-- Live `UnifiedAccessibilityService` binding and `AccessibilityNodeInspector` traversal against production releases of `com.zhiliaoapp.musically` (TikTok) and `com.instagram.android` (Instagram) across different app versions and regional A/B UI variations.
+- Live `UnifiedAccessibilityService` binding and `AccessibilityNodeInspector` traversal against production releases of `com.zhiliaoapp.musically` / `com.ss.android.ugc.trill` (TikTok) and `com.instagram.android` (Instagram) across different app versions and regional A/B UI variations.
 - Real-device notification-launch and external-link-launch transitions into TikTok/Instagram.
 - Real-device OEM battery optimization / background process persistence across Xiaomi, Samsung, Oppo, and Vivo firmware.
 - `GuardInstrumentedTest` (`androidTest/`) execution via `connectedDebugAndroidTest` on a physical device.

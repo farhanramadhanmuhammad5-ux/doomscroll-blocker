@@ -123,7 +123,7 @@ fun DiagnosticsScreen(
                     themeMode = themeMode
                 )
                 StatusInfoRow(
-                    label = stringResource(R.string.tiktok_card_package),
+                    label = env.detectedTikTokPackage ?: stringResource(R.string.tiktok_card_package),
                     valueText = stringResource(if (env.tikTokInstalled) R.string.status_installed else R.string.status_not_installed),
                     tone = if (env.tikTokInstalled) StatusTone.VERIFIED else StatusTone.NEUTRAL,
                     themeMode = themeMode

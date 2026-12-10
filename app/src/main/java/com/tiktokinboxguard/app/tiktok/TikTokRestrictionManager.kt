@@ -294,9 +294,9 @@ class TikTokRestrictionManager(
         }
 
         // Auto-redirect on new session or launch when enabled and verified Inbox node is present
-        if (preferences.redirectToInbox && canRedirectToInbox &&
+        if (preferences.redirectToInbox && canRedirectToInbox && !redirectManager.isRedirectVerified() &&
             (isNewSession || detected == TikTokState.TIKTOK_LAUNCHING ||
-                (detected == TikTokState.FOR_YOU && !redirectManager.isRedirectVerified() && classification.verifiedInboxNodeId != null))
+                (detected == TikTokState.FOR_YOU && classification.verifiedInboxNodeId != null))
         ) {
             val redirectDecision = redirectManager.evaluate(
                 sessionId = sessionId,
@@ -314,9 +314,7 @@ class TikTokRestrictionManager(
                     actionName = "REDIRECT_CLICK_INBOX"
                 )
             }
-            if (redirectDecision.outcome == OperationOutcome.PENDING &&
-                (detected == TikTokState.TIKTOK_LAUNCHING || detected == TikTokState.UNKNOWN)
-            ) {
+            if (redirectDecision.outcome == OperationOutcome.PENDING) {
                 return TikTokRestrictionOutput(
                     nextState = detected,
                     action = ActionCommand.None,
